@@ -1,0 +1,3600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>After Effects Editing Tips — Made By Kaiven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Neon Noir core palette adapted to Black & Purple per user request */
+      --background: #07060d;
+      --surface-container-low: #0e0c18;
+      --surface-container: #141222;
+      --surface-container-high: #1d1931;
+
+      /* Text */
+      --on-surface: #ece6f7;
+      --on-surface-variant: #a69bc0;
+
+      /* Lines */
+      --outline: #5e527a;
+      --outline-variant: #2c2442;
+
+      /* Neon accents — Electric Purple primary + Cyan answer + Yellow warning */
+      --primary: #b86bff;
+      --on-primary: #0b0414;
+      --primary-container: #5b21b6;
+      --on-primary-container: #f3e8ff;
+      --secondary: #00f0d4;
+      --tertiary: #ffe04a;
+      --error: #ff4d6d;
+      --on-error: #1a0007;
+
+      /* Data series */
+      --data-1: #b86bff;
+      --data-2: #00f0d4;
+      --data-3: #ffe04a;
+      --data-4: #d8b4fe;
+      --data-context: #695e85;
+
+      /* Shared semantic & focus tokens */
+      --positive: #00f0d4;
+      --warning: #ffe04a;
+      --focus: #b86bff;
+
+      /* Typography */
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Tool scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects */
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 42%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 36%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--secondary) 34%, transparent);
+      --neon-inset: inset 0 0 14px color-mix(in srgb, var(--primary) 10%, transparent);
+      --neon-inset-cyan: inset 0 0 14px color-mix(in srgb, var(--secondary) 9%, transparent);
+      --glow-line: drop-shadow(0 0 5px currentColor);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px
+      );
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-image: var(--scanlines);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+    }
+
+    .neon-text {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+
+    .cyan-text {
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    /* Neon-edged panels */
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .neon-panel.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+
+    .inset-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--primary);
+      border: var(--neon-border-lit);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition:
+        box-shadow var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out);
+    }
+    .btn-neon:hover {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      text-shadow: var(--glow-text);
+    }
+    .btn-neon:active {
+      background: var(--surface-container-high);
+    }
+    .btn-neon.is-active {
+      background: color-mix(in srgb, var(--primary-container) 42%, var(--surface-container-high));
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: var(--glow-primary);
+    }
+
+    .btn-cyan {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: var(--neon-border-cyan);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition:
+        box-shadow var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-cyan:hover {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      text-shadow: var(--glow-text);
+    }
+    .btn-cyan.is-active {
+      background: color-mix(in srgb, var(--secondary) 16%, var(--surface-container-high));
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      transition:
+        border-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out),
+        background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .btn-ghost.is-active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface-container-high);
+      box-shadow: var(--neon-inset);
+    }
+
+    .btn-warn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      transition:
+        border-color var(--dur-micro) var(--ease-out),
+        background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-warn:hover {
+      border-color: var(--tertiary);
+      background: var(--surface-container-high);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--outline);
+      color: var(--on-surface-variant);
+      background: transparent;
+      white-space: nowrap;
+    }
+    .badge-primary {
+      border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+      color: var(--primary);
+    }
+    .badge-cyan {
+      border-color: color-mix(in srgb, var(--secondary) 65%, transparent);
+      color: var(--secondary);
+    }
+    .badge-warn {
+      border-color: color-mix(in srgb, var(--tertiary) 70%, transparent);
+      color: var(--tertiary);
+    }
+
+    /* Header & Telemetry Strip */
+    .hero-header {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* Jump navigation bar */
+    .hud-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .hud-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      transition:
+        border-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .hud-nav a:hover {
+      color: var(--secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    /* Section framing */
+    .workbench-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Inputs & Sliders */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      outline: none;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* MODULE 1: Graph Editor */
+    .graph-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .canvas-frame {
+      position: relative;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .canvas-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-high);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    #graph-canvas {
+      display: block;
+      width: 100%;
+      height: 320px;
+      min-height: 320px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #preview-canvas {
+      display: block;
+      width: 100%;
+      height: 240px;
+      min-height: 240px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .velocity-dialog {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .velocity-readout {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .velocity-readout strong {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--secondary);
+    }
+
+    /* MODULE 2: Expression Vault */
+    .vault-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .vault-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .vault-item {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        border-color var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .vault-item:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .vault-item.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      border-left-color: var(--primary);
+      box-shadow: var(--neon-inset);
+    }
+
+    .vault-item-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .vault-workbench {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .vault-top-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    #expr-canvas {
+      display: block;
+      width: 100%;
+      height: 220px;
+      min-height: 220px;
+    }
+
+    .code-block-wrap {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .code-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-high);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    pre.ae-code {
+      margin: 0;
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .code-kw { color: var(--primary); }
+    .code-fn { color: var(--secondary); }
+    .code-num { color: var(--tertiary); }
+    .code-cmt { color: var(--on-surface-variant); }
+
+    /* MODULE 3: Timeline Layer Stack Explorer */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .ae-timeline-table {
+      width: 100%;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container-low);
+    }
+
+    .ae-tl-head {
+      display: grid;
+      grid-template-columns: 44px 36px minmax(0, 1fr) 128px 92px;
+      gap: var(--space-xs);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-high);
+      border-bottom: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .ae-tl-row {
+      display: grid;
+      grid-template-columns: 44px 36px minmax(0, 1fr) 128px 92px;
+      gap: var(--space-xs);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .ae-tl-row:last-child { border-bottom: none; }
+    .ae-tl-row:hover { background: var(--surface-container); }
+    .ae-tl-row.is-selected {
+      background: var(--surface-container-high);
+      border-left-color: var(--primary);
+    }
+
+    .ae-switch-btn {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .ae-switch-btn.is-on {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: var(--neon-inset-cyan);
+    }
+    .ae-switch-btn.is-sun-on {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .layer-name-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .layer-name-main {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .layer-meta-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .layer-bar-viz {
+      height: 16px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: color-mix(in srgb, var(--primary) 26%, var(--surface-container));
+      position: relative;
+      overflow: hidden;
+    }
+    .layer-bar-viz.is-adj {
+      background: color-mix(in srgb, var(--secondary) 22%, var(--surface-container));
+      border-color: color-mix(in srgb, var(--secondary) 60%, transparent);
+    }
+    .layer-bar-viz.is-null {
+      background: color-mix(in srgb, var(--tertiary) 22%, var(--surface-container));
+      border-color: color-mix(in srgb, var(--tertiary) 60%, transparent);
+    }
+    .layer-bar-viz.is-muted {
+      opacity: 0.35;
+    }
+
+    #stack-canvas {
+      display: block;
+      width: 100%;
+      height: 250px;
+      min-height: 250px;
+    }
+
+    .stack-order-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    /* MODULE 4: Shortcuts Matrix */
+    .shortcuts-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .shortcut-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+
+    table.shortcuts-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .shortcuts-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .shortcuts-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .shortcuts-table tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--surface-container) 45%, transparent);
+    }
+
+    .shortcuts-table tr.is-mastered td:first-child {
+      border-left: 3px solid var(--secondary);
+    }
+
+    .kbd-combo {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      min-height: 26px;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      border-bottom: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    /* MODULE 5: Render Hygiene Checklist */
+    .hygiene-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition:
+        border-color var(--dur-micro) var(--ease-out),
+        background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .check-item.is-checked {
+      border-color: color-mix(in srgb, var(--secondary) 55%, transparent);
+      background: color-mix(in srgb, var(--secondary) 7%, var(--surface-container-low));
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .status-toast {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .studio-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Container & Responsive rules */
+    .panel-container { container-type: inline-size; }
+
+    @media (max-width: 960px) {
+      .graph-layout,
+      .vault-layout,
+      .vault-top-split,
+      .timeline-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .shortcuts-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ae-tl-head,
+      .ae-tl-row {
+        grid-template-columns: 38px 32px minmax(0, 1fr) 74px;
+      }
+      .ae-tl-head > :nth-child(4),
+      .ae-tl-row > :nth-child(4) {
+        display: none;
+      }
+      .velocity-dialog {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- STUDIO HEADER & TELEMETRY HUD -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div>
+          <span class="kicker">
+            <i data-lucide="cpu" width="14" height="14" aria-hidden="true"></i>
+            Motion Systems Workbench // Made By Kaiven
+          </span>
+          <h1>After Effects Editing Tips — <span class="neon-text">Made By Kaiven</span></h1>
+          <p class="hero-lede">
+            An interactive Adobe After Effects field manual built like a real comp panel. Sculpt velocity speed curves, test live expressions, inspect bottom-to-top render evaluation, translate shortcuts across OS, and clear pre-export hygiene checks.
+          </p>
+        </div>
+        <div class="field-group" style="min-width: 190px;">
+          <label class="field-label" for="global-fps">Comp Frame Rate</label>
+          <select id="global-fps" onchange="setCompFps(this.value)">
+            <option value="24">23.976 / 24 FPS (Film)</option>
+            <option value="30">30 FPS (Standard)</option>
+            <option value="60" selected>60 FPS (Edit / Flow)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="kpi-tile">
+          <span class="mono-label">Active Comp Spec</span>
+          <span class="kpi-value neon-text" id="kpi-comp-spec">1920×1080 · 60 FPS</span>
+          <span class="mono-label">16-bpc Linearized Preview</span>
+        </div>
+        <div class="kpi-tile is-cyan">
+          <span class="mono-label">Graph Peak Velocity</span>
+          <span class="kpi-value cyan-text" id="kpi-peak-speed">2,840 px/s</span>
+          <span class="mono-label" id="kpi-shutter-status">Motion Blur: ON · 180°</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Shortcuts Mastered</span>
+          <span class="kpi-value neon-text" id="kpi-shortcuts-count">0 / 24</span>
+          <span class="mono-label" id="kpi-os-badge">Keymap: Windows</span>
+        </div>
+        <div class="kpi-tile is-cyan">
+          <span class="mono-label">Render Hygiene</span>
+          <span class="kpi-value cyan-text" id="kpi-hygiene-score">0 / 12 READY</span>
+          <span class="mono-label" id="kpi-hygiene-status">Pre-Queue Incomplete</span>
+        </div>
+      </div>
+
+      <nav class="hud-nav" aria-label="Module Navigation">
+        <a href="#sec-graph">01 // Graph Editor</a>
+        <a href="#sec-vault">02 // Expression Vault</a>
+        <a href="#sec-stack">03 // Layer Stack Order</a>
+        <a href="#sec-shortcuts">04 // Shortcuts Matrix</a>
+        <a href="#sec-hygiene">05 // Render Hygiene</a>
+      </nav>
+    </header>
+
+    <!-- MODULE 1: GRAPH EDITOR VELOCITY CURVE SIMULATOR -->
+    <section id="sec-graph" class="workbench-section">
+      <div class="section-header">
+        <div>
+          <span class="kicker">01 // Speed Graph &amp; Keyframe Velocity</span>
+          <h2>Graph Editor Velocity Curve Simulator</h2>
+          <p>
+            Drag the glowing purple and cyan handles directly on the Speed Graph to shape acceleration. Notice how a narrow, high peak in the Speed Graph creates an aggressive whip, while flat tails hold the subject cleanly before and after impact.
+          </p>
+        </div>
+        <div class="preset-strip" role="group" aria-label="Velocity Curve Presets">
+          <button type="button" class="btn-ghost is-active" id="preset-whip" onclick="applyGraphPreset('whip')">Snappy Whip-In</button>
+          <button type="button" class="btn-ghost" id="preset-snap" onclick="applyGraphPreset('snap')">Heavy Snap-Out</button>
+          <button type="button" class="btn-ghost" id="preset-twin" onclick="applyGraphPreset('twin')">Twin-Peak Impact</button>
+          <button type="button" class="btn-ghost" id="preset-ease" onclick="applyGraphPreset('ease')">Easy Ease (F9)</button>
+          <button type="button" class="btn-ghost" id="preset-linear" onclick="applyGraphPreset('linear')">Linear (Raw)</button>
+        </div>
+      </div>
+
+      <div class="graph-layout">
+        <!-- Left: Interactive Speed Graph Canvas + Numeric Controls -->
+        <div class="neon-panel panel-container" style="display: grid; gap: var(--space-md);">
+          <div class="canvas-frame">
+            <div class="canvas-header-bar">
+              <span class="mono-label">Edit Speed Graph · px/sec &amp; Value Overlay</span>
+              <div class="control-row">
+                <button type="button" class="btn-ghost" id="toggle-value-overlay" onclick="toggleValueCurve()">Show Value Curve: ON</button>
+              </div>
+            </div>
+            <canvas id="graph-canvas" aria-label="Interactive After Effects Speed Graph Canvas"></canvas>
+          </div>
+
+          <div class="control-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="out-inf-slider">
+                <span>Out Influence (KF 1)</span>
+                <span class="neon-text" id="out-inf-badge">18%</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="out-inf-slider" min="1" max="98" step="1" value="18" oninput="syncOutInfFromSlider(this.value)">
+                <input type="number" id="out-inf-num" min="1" max="98" step="1" value="18" aria-label="Out Influence Percentage" oninput="syncOutInfFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="in-inf-slider">
+                <span>In Influence (KF 2)</span>
+                <span class="cyan-text" id="in-inf-badge">88%</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="in-inf-slider" min="1" max="98" step="1" value="88" oninput="syncInInfFromSlider(this.value)">
+                <input type="number" id="in-inf-num" min="1" max="98" step="1" value="88" aria-label="In Influence Percentage" oninput="syncInInfFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="dur-frames-slider">
+                <span>Transition Duration</span>
+                <span id="dur-frames-badge">24 f</span>
+              </label>
+              <div class="slider-pair">
+                <input type="range" id="dur-frames-slider" min="6" max="60" step="1" value="24" oninput="syncDurFromSlider(this.value)">
+                <input type="number" id="dur-frames-num" min="6" max="60" step="1" value="24" aria-label="Transition Duration Frames" oninput="syncDurFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyframe Velocity Dialog Readout -->
+          <div class="inset-panel" style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="mono-label">AE Keyframe Velocity Readout (Ctrl/Cmd + Shift + K)</span>
+              <span class="badge badge-primary" id="curve-shape-tag">Whip-In Curve</span>
+            </div>
+            <div class="velocity-dialog">
+              <div class="velocity-readout">
+                <span class="mono-label">Outgoing (KF 1)</span>
+                <strong id="readout-out">Speed: 0 px/s · Inf: 18%</strong>
+              </div>
+              <div class="velocity-readout">
+                <span class="mono-label">Incoming (KF 2)</span>
+                <strong id="readout-in">Speed: 0 px/s · Inf: 88%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Motion Viewport + Motion Blur Switch -->
+        <div class="neon-panel is-cyan panel-container" style="display: grid; gap: var(--space-md);">
+          <div class="canvas-frame">
+            <div class="canvas-header-bar">
+              <span class="mono-label">Comp Viewport Preview</span>
+              <span class="badge badge-cyan" id="viewport-frame-badge">Frame 00 / 24</span>
+            </div>
+            <canvas id="preview-canvas" aria-label="Live Motion Preview with Motion Blur"></canvas>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--space-md); align-items: end;">
+            <div class="field-group">
+              <label class="field-label" for="preview-prop-select">Animated Property</label>
+              <select id="preview-prop-select" onchange="setPreviewProperty(this.value)">
+                <option value="slide" selected>Position Slide (X Whip)</option>
+                <option value="scale">Scale Pop (100% → 165%)</option>
+                <option value="rotate">Rotation Spin (0° → 180°)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="shutter-angle-select">Shutter Angle (Blur Length)</label>
+              <select id="shutter-angle-select" onchange="setShutterAngle(this.value)">
+                <option value="90">90° (Crisp / Subtle)</option>
+                <option value="180" selected>180° (AE Default)</option>
+                <option value="270">270° (Heavy Edit Smear)</option>
+                <option value="360">360° (Max Whip Streak)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <button type="button" class="btn-cyan is-active" id="btn-motion-blur" onclick="toggleMotionBlur()">
+              <!-- Authentic AE Motion Blur 3-circle vector glyph -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="8" cy="14" r="4" opacity="0.45"/>
+                <circle cx="12" cy="11" r="4" opacity="0.72"/>
+                <circle cx="16" cy="8" r="4"/>
+              </svg>
+              Motion Blur: ON
+            </button>
+            <button type="button" class="btn-neon" id="btn-graph-play" onclick="toggleGraphPlay()">
+              <i data-lucide="pause" width="15" height="15" aria-hidden="true"></i>
+              Pause Loop
+            </button>
+            <button type="button" class="btn-ghost" onclick="stepGraphFrame(1)">+1 Frame</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="scrubber-slider">
+              <span>Timeline Playhead Scrub</span>
+              <span class="cyan-text" id="scrubber-time-label">0.00 s</span>
+            </label>
+            <input type="range" id="scrubber-slider" min="0" max="100" step="0.5" value="0" oninput="scrubGraphTimeline(this.value)">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: EXPRESSION VAULT -->
+    <section id="sec-vault" class="workbench-section">
+      <div class="section-header">
+        <div>
+          <span class="kicker">02 // Alt-Click Stopwatch Snippets</span>
+          <h2>Expression Vault with Live Motion Previews</h2>
+          <p>
+            Select an expression to inspect its live physics in the preview viewport, tweak its parameters in real time, and copy clean production JavaScript directly into any After Effects property.
+          </p>
+        </div>
+        <span class="badge badge-primary">ExtendScript / JavaScript Engine</span>
+      </div>
+
+      <div class="vault-layout">
+        <!-- Selector Rail -->
+        <div class="vault-nav" role="list" aria-label="After Effects Expressions">
+          <button type="button" class="vault-item is-active" id="vault-btn-bounce" onclick="selectExpression('bounce')">
+            <span class="mono-label">01 // Physics Overshoot</span>
+            <span class="vault-item-title">Inertial Bounce</span>
+            <span class="badge badge-primary" style="align-self: flex-start;">Scale / Position / Rot</span>
+          </button>
+          <button type="button" class="vault-item" id="vault-btn-loop" onclick="selectExpression('loop')">
+            <span class="mono-label">02 // Infinite Repeater</span>
+            <span class="vault-item-title">loopOut() Modes</span>
+            <span class="badge badge-cyan" style="align-self: flex-start;">Cycle / PingPong / Offset</span>
+          </button>
+          <button type="button" class="vault-item" id="vault-btn-wiggle1d" onclick="selectExpression('wiggle1d')">
+            <span class="mono-label">03 // Controlled Handheld</span>
+            <span class="vault-item-title">Single-Axis Wiggle</span>
+            <span class="badge badge-primary" style="align-self: flex-start;">X or Y Lock</span>
+          </button>
+          <button type="button" class="vault-item" id="vault-btn-posterize" onclick="selectExpression('posterize')">
+            <span class="mono-label">04 // Stepped Texture</span>
+            <span class="vault-item-title">Posterized Wiggle</span>
+            <span class="badge badge-warn" style="align-self: flex-start;">Stop-Motion Hold</span>
+          </button>
+          <button type="button" class="vault-item" id="vault-btn-spin" onclick="selectExpression('spin')">
+            <span class="mono-label">05 // Keyframeless Rotation</span>
+            <span class="vault-item-title">Constant Spin (time)</span>
+            <span class="badge badge-cyan" style="align-self: flex-start;">Continuous Deg/Sec</span>
+          </button>
+        </div>
+
+        <!-- Active Expression Workbench -->
+        <div class="neon-panel vault-workbench">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-md);">
+            <div>
+              <span class="mono-label" id="expr-category-label">01 // Physics Overshoot</span>
+              <h3 id="expr-title" style="font-size: 1.35rem; margin-top: 4px;">Inertial Bounce (Velocity-Driven Overshoot)</h3>
+            </div>
+            <div class="control-row">
+              <button type="button" class="btn-ghost" id="expr-play-btn" onclick="toggleExprPlay()">Pause Preview</button>
+              <button type="button" class="btn-ghost" onclick="restartExprPreview()">Restart Cycle</button>
+            </div>
+          </div>
+
+          <div class="vault-top-split">
+            <div class="canvas-frame">
+              <div class="canvas-header-bar">
+                <span class="mono-label">Live Expression Evaluator</span>
+                <span class="mono-label cyan-text" id="expr-live-telemetry">val: 100.0%</span>
+              </div>
+              <canvas id="expr-canvas" aria-label="Live Expression Motion Preview"></canvas>
+            </div>
+
+            <div class="inset-panel" style="display: grid; gap: var(--space-md); align-content: start;">
+              <span class="mono-label">Interactive Expression Parameters</span>
+              <div id="expr-controls-container" style="display: grid; gap: var(--space-sm);"></div>
+              <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+                <span class="mono-label" style="color: var(--tertiary);">Practical Pitfall</span>
+                <p id="expr-pitfall" style="font-size: 0.875rem; margin-top: 4px;"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block-wrap">
+            <div class="code-block-header">
+              <span class="mono-label" id="expr-target-prop">Apply to: Scale or Position</span>
+              <div class="control-row">
+                <span class="status-toast" id="copy-toast" aria-live="polite"></span>
+                <button type="button" class="btn-neon" id="copy-expr-btn" onclick="copyCurrentExpression()">
+                  <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
+                  Copy Expression
+                </button>
+              </div>
+            </div>
+            <pre class="ae-code" id="expr-code-display"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: INTERACTIVE TIMELINE LAYER STACK EXPLORER -->
+    <section id="sec-stack" class="workbench-section">
+      <div class="section-header">
+        <div>
+          <span class="kicker">03 // Bottom-to-Top Render Pipeline</span>
+          <h2>Timeline Layer Stack &amp; Evaluation Order Explorer</h2>
+          <p>
+            After Effects evaluates layers from the bottom up, and effects inside each layer from top to bottom. Toggle switches, reorder the master Adjustment Layer, or enable Collapse Transformations to watch how the composite changes.
+          </p>
+        </div>
+        <div class="control-row">
+          <button type="button" class="btn-ghost" onclick="moveTopAdjLayer(-1)">Move ADJ_Glow Up ↑</button>
+          <button type="button" class="btn-ghost" onclick="moveTopAdjLayer(1)">Move ADJ_Glow Down ↓</button>
+        </div>
+      </div>
+
+      <div class="timeline-layout">
+        <!-- Left: Interactive AE Layer Stack -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="ae-timeline-table" role="grid" aria-label="After Effects Layer Stack">
+            <div class="ae-tl-head" role="row">
+              <span role="columnheader">Eye</span>
+              <span role="columnheader">#</span>
+              <span role="columnheader">Layer Name &amp; Type</span>
+              <span role="columnheader">Switches</span>
+              <span role="columnheader">Timeline</span>
+            </div>
+            <div id="ae-layer-rows"></div>
+          </div>
+
+          <div class="inset-panel" id="layer-inspector-card" style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="mono-label" id="insp-layer-type">Selected Layer Inspector</span>
+              <span class="badge badge-primary" id="insp-eval-stage">Stage 4 / 7</span>
+            </div>
+            <h3 id="insp-layer-name">PRE_Text_Kinetic</h3>
+            <p id="insp-layer-desc" style="font-size: 0.92rem;"></p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-sm);">
+              <div class="velocity-readout">
+                <span class="mono-label">Effect / Transform Order</span>
+                <strong id="insp-effect-order" style="font-size: 0.82rem;"></strong>
+              </div>
+              <div class="velocity-readout">
+                <span class="mono-label">Watch Out For</span>
+                <strong id="insp-pitfall" style="font-size: 0.82rem; color: var(--tertiary);"></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Composite Result Canvas + Render Order Breakdown -->
+        <div class="neon-panel is-cyan" style="display: grid; gap: var(--space-md);">
+          <div class="canvas-frame">
+            <div class="canvas-header-bar">
+              <span class="mono-label">Live Composite Evaluation Output</span>
+              <span class="badge badge-cyan" id="stack-status-badge">All Pipes Nominal</span>
+            </div>
+            <canvas id="stack-canvas" aria-label="Composite Output Preview"></canvas>
+          </div>
+
+          <div class="inset-panel" style="display: grid; gap: var(--space-sm);">
+            <span class="mono-label">Active Evaluation Pipeline (Bottom → Top)</span>
+            <div class="stack-order-flow" id="stack-eval-flow"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="mono-label" style="color: var(--primary);">Live Pipeline Diagnostics</span>
+            <p id="stack-diagnostic-msg" style="font-size: 0.875rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: SEARCHABLE KEYBOARD SHORTCUTS MATRIX -->
+    <section id="sec-shortcuts" class="workbench-section">
+      <div class="section-header">
+        <div>
+          <span class="kicker">04 // Muscle Memory Index</span>
+          <h2>Searchable After Effects Keyboard Shortcuts</h2>
+          <p>
+            Filter by action or key combo, flip between Windows and macOS keycaps, and click any row to mark it mastered as you build speed.
+          </p>
+        </div>
+        <div class="control-row" role="group" aria-label="Operating System Keymap">
+          <button type="button" class="btn-neon is-active" id="os-btn-win" onclick="setShortcutOS('win')">Windows (Ctrl / Alt)</button>
+          <button type="button" class="btn-neon" id="os-btn-mac" onclick="setShortcutOS('mac')">macOS (Cmd / Opt)</button>
+        </div>
+      </div>
+
+      <div class="neon-panel" style="display: grid; gap: var(--space-md);">
+        <div class="shortcuts-controls">
+          <div class="field-group">
+            <label class="field-label" for="shortcut-search">Search Action, Key, or Workflow</label>
+            <input type="text" id="shortcut-search" oninput="filterShortcuts()" placeholder="Type e.g. Easy Ease, Pre-compose, U, Split, Velocity...">
+          </div>
+          <button type="button" class="btn-ghost" onclick="clearShortcutSearch()">Clear Filter</button>
+        </div>
+
+        <div class="preset-strip" id="shortcut-cat-chips" role="group" aria-label="Shortcut Categories">
+          <button type="button" class="btn-ghost is-active" data-cat="all" onclick="setShortcutCategory('all')">All (24)</button>
+          <button type="button" class="btn-ghost" data-cat="keyframes" onclick="setShortcutCategory('keyframes')">Graph &amp; Keyframes</button>
+          <button type="button" class="btn-ghost" data-cat="timeline" onclick="setShortcutCategory('timeline')">Timeline &amp; Layers</button>
+          <button type="button" class="btn-ghost" data-cat="preview" onclick="setShortcutCategory('preview')">Playback &amp; Preview</button>
+          <button type="button" class="btn-ghost" data-cat="tools" onclick="setShortcutCategory('tools')">Tools &amp; Properties</button>
+          <button type="button" class="btn-ghost" data-cat="expressions" onclick="setShortcutCategory('expressions')">Expressions</button>
+        </div>
+
+        <div class="shortcut-table-wrap">
+          <table class="shortcuts-table">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Keycap Combo</th>
+                <th>Category</th>
+                <th>Why Editors Use It</th>
+                <th>Mastered</th>
+              </tr>
+            </thead>
+            <tbody id="shortcuts-tbody"></tbody>
+          </table>
+        </div>
+        <div id="shortcuts-empty" class="inset-panel" style="display: none; text-align: center; padding: var(--space-lg);">
+          <p style="margin: 0 auto var(--space-sm) auto;">No shortcuts matched that query.</p>
+          <button type="button" class="btn-neon" onclick="clearShortcutSearch()">Reset Search &amp; Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5: PRE-EXPORT RENDER HYGIENE CHECKLIST -->
+    <section id="sec-hygiene" class="workbench-section">
+      <div class="section-header">
+        <div>
+          <span class="kicker">05 // Before Ctrl/Cmd + M</span>
+          <h2>Pre-Export Render Hygiene Checklist</h2>
+          <p>
+            Run through these twelve checks before queuing a final render so you never spend 20 minutes encoding a video with missing Motion Blur, clipped glows, or black Motion Tile corners. Progress saves automatically.
+          </p>
+        </div>
+        <div class="control-row">
+          <button type="button" class="btn-cyan" onclick="exportHygieneReport()">
+            <i data-lucide="download" width="14" height="14" aria-hidden="true"></i>
+            Export Report (.txt)
+          </button>
+          <button type="button" class="btn-warn" id="reset-hygiene-btn" onclick="resetHygieneChecklist(this)">Reset Checklist</button>
+        </div>
+      </div>
+
+      <div class="neon-panel is-cyan" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span class="mono-label">Render Readiness Meter</span>
+          <span class="mono-label cyan-text" id="hygiene-progress-label">0% — 0 of 12 checks verified</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="hygiene-progressbar">
+          <div class="progress-fill" id="hygiene-progress-fill"></div>
+        </div>
+        <div class="status-toast" id="hygiene-status-msg" aria-live="polite"></div>
+
+        <div class="hygiene-grid" id="hygiene-groups-container"></div>
+      </div>
+    </section>
+
+    <footer class="studio-footer">
+      <span>After Effects Editing Tips — Made By Kaiven · Interactive Neon Noir Motion Workbench</span>
+      <span class="mono-label">State persisted via Notebook App API · Zero external telemetry</span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       THEME TOKEN READER (Reads :root CSS vars so canvas uses exact tokens)
+       ========================================================================= */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =========================================================================
+       GLOBAL STATE & NOTEBOOK API PERSISTENCE
+       ========================================================================= */
+    const appState = {
+      compFps: 60,
+      graph: {
+        outInf: 18,
+        inInf: 88,
+        durFrames: 24,
+        showValueOverlay: true,
+        motionBlur: true,
+        shutterAngle: 180,
+        previewProp: 'slide',
+        preset: 'whip',
+        playing: true,
+        progress: 0
+      },
+      vault: {
+        activeId: 'bounce',
+        playing: true,
+        params: {
+          bounce: { amp: 0.08, freq: 2.2, decay: 3.5 },
+          loop: { mode: 'pingpong', numKf: 2 },
+          wiggle1d: { freq: 4.5, amp: 28, axis: 'y' },
+          posterize: { fps: 12, freq: 8, amp: 22 },
+          spin: { speed: 180, preserveValue: true }
+        }
+      },
+      stack: {
+        selectedId: 'precomp',
+        topAdjIndex: 1,
+        collapseTransform: true,
+        motionTileMirror: true,
+        visibility: {
+          cam_null: true,
+          adj_top: true,
+          matte: true,
+          subject: true,
+          precomp: true,
+          adj_local: true,
+          base_vid: true
+        }
+      },
+      shortcuts: {
+        os: 'win',
+        category: 'all',
+        query: '',
+        mastered: []
+      },
+      hygieneChecked: []
+    };
+
+    let persistTimer = null;
+    function schedulePersist() {
+      if (persistTimer) clearTimeout(persistTimer);
+      persistTimer = setTimeout(function () {
+        persistStateNow();
+      }, 180);
+    }
+
+    async function persistStateNow() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          compFps: appState.compFps,
+          graph: {
+            outInf: appState.graph.outInf,
+            inInf: appState.graph.inInf,
+            durFrames: appState.graph.durFrames,
+            showValueOverlay: appState.graph.showValueOverlay,
+            motionBlur: appState.graph.motionBlur,
+            shutterAngle: appState.graph.shutterAngle,
+            previewProp: appState.graph.previewProp,
+            preset: appState.graph.preset
+          },
+          vault: {
+            activeId: appState.vault.activeId,
+            params: appState.vault.params
+          },
+          stack: appState.stack,
+          shortcuts: {
+            os: appState.shortcuts.os,
+            mastered: appState.shortcuts.mastered
+          },
+          hygieneChecked: appState.hygieneChecked
+        });
+      } catch (e) {
+        // Ignore persistence rejection in offline static preview
+      }
+    }
+
+    /* =========================================================================
+       COMP FPS & TELEMETRY HUD
+       ========================================================================= */
+    function setCompFps(val) {
+      const fps = Number(val) || 60;
+      appState.compFps = fps;
+      const specEl = document.getElementById('kpi-comp-spec');
+      if (specEl) specEl.textContent = `1920×1080 · ${fps} FPS`;
+      updateGraphReadouts();
+      schedulePersist();
+    }
+
+    /* =========================================================================
+       MODULE 1: GRAPH EDITOR VELOCITY CURVE SIMULATOR
+       ========================================================================= */
+    function cubicBezierY(t, p1x, p1y, p2x, p2y) {
+      // Solve x(u) = t via Newton-Raphson then evaluate y(u)
+      let u = t;
+      for (let i = 0; i < 8; i++) {
+        const inv = 1 - u;
+        const x = 3 * inv * inv * u * p1x + 3 * inv * u * u * p2x + u * u * u;
+        const dx = 3 * inv * inv * p1x + 6 * inv * u * (p2x - p1x) + 3 * u * u * (1 - p2x);
+        if (Math.abs(dx) < 1e-6) break;
+        u = Math.max(0, Math.min(1, u - (x - t) / dx));
+      }
+      const inv = 1 - u;
+      return 3 * inv * inv * u * p1y + 3 * inv * u * u * p2y + u * u * u;
+    }
+
+    function sampleCurveData() {
+      const p1x = appState.graph.outInf / 100;
+      const p2x = 1 - appState.graph.inInf / 100;
+      const p1y = 0;
+      const p2y = 1;
+      const steps = 120;
+      const durSec = appState.graph.durFrames / appState.compFps;
+      const totalPx = 720; // Simulated 720px motion travel distance
+
+      const samples = [];
+      let prevY = 0;
+      let peakSpeed = 0;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const y = cubicBezierY(t, p1x, p1y, p2x, p2y);
+        const dt = 1 / steps;
+        const dy = i === 0 ? 0 : y - prevY;
+        const normVel = i === 0 ? 0 : dy / dt;
+        const speedPx = (normVel * totalPx) / Math.max(0.05, durSec);
+        if (speedPx > peakSpeed) peakSpeed = speedPx;
+        samples.push({ t: t, y: y, speed: speedPx });
+        prevY = y;
+      }
+      // Smooth first sample speed for flat start
+      if (samples.length > 1) samples[0].speed = 0;
+      return { samples: samples, peakSpeed: peakSpeed, p1x: p1x, p2x: p2x };
+    }
+
+    function applyGraphPreset(name) {
+      const presets = {
+        whip: { outInf: 18, inInf: 88, durFrames: 24, label: `Whip-In Curve` },
+        snap: { outInf: 86, inInf: 16, durFrames: 20, label: `Snap-Out Curve` },
+        twin: { outInf: 76, inInf: 82, durFrames: 28, label: `Twin-Peak Impact` },
+        ease: { outInf: 33, inInf: 33, durFrames: 24, label: `Easy Ease (F9)` },
+        linear: { outInf: 1, inInf: 1, durFrames: 24, label: `Linear Raw` }
+      };
+      const p = presets[name];
+      if (!p) return;
+      appState.graph.preset = name;
+      appState.graph.outInf = p.outInf;
+      appState.graph.inInf = p.inInf;
+      appState.graph.durFrames = p.durFrames;
+
+      ['whip', 'snap', 'twin', 'ease', 'linear'].forEach(function (key) {
+        const btn = document.getElementById(`preset-${key}`);
+        if (btn) btn.classList.toggle('is-active', key === name);
+      });
+
+      syncAllGraphInputs();
+      updateGraphReadouts();
+      drawGraphCanvas();
+      schedulePersist();
+    }
+
+    function syncAllGraphInputs() {
+      const outS = document.getElementById('out-inf-slider');
+      const outN = document.getElementById('out-inf-num');
+      const inS = document.getElementById('in-inf-slider');
+      const inN = document.getElementById('in-inf-num');
+      const durS = document.getElementById('dur-frames-slider');
+      const durN = document.getElementById('dur-frames-num');
+
+      if (outS) outS.value = appState.graph.outInf;
+      if (outN) outN.value = appState.graph.outInf;
+      if (inS) inS.value = appState.graph.inInf;
+      if (inN) inN.value = appState.graph.inInf;
+      if (durS) durS.value = appState.graph.durFrames;
+      if (durN) durN.value = appState.graph.durFrames;
+    }
+
+    function syncOutInfFromSlider(val) {
+      const clamped = Math.max(1, Math.min(98, Number(val) || 18));
+      appState.graph.outInf = clamped;
+      appState.graph.preset = 'custom';
+      const numEl = document.getElementById('out-inf-num');
+      if (numEl) numEl.value = clamped;
+      clearPresetActive();
+      updateGraphReadouts();
+      drawGraphCanvas();
+      schedulePersist();
+    }
+
+    function syncOutInfFromNumber(val) {
+      const clamped = Math.max(1, Math.min(98, Number(val) || 18));
+      appState.graph.outInf = clamped;
+      appState.graph.preset = 'custom';
+      const slEl = document.getElementById('out-inf-slider');
+      if (slEl) slEl.value = clamped;
+      clearPresetActive();
+      updateGraphReadouts();
+      drawGraphCanvas();
+      schedulePersist();
+    }
+
+    function syncInInfFromSlider(val) {
+      const clamped = Math.max(1, Math.min(98, Number(val) || 88));
+      appState.graph.inInf = clamped;
+      appState.graph.preset = 'custom';
+      const numEl = document.getElementById('in-inf-num');
+      if (numEl) numEl.value = clamped;
+      clearPresetActive();
+      updateGraphReadouts();
+      drawGraphCanvas();
+      schedulePersist();
+    }
+
+    function syncInInfFromNumber(val) {
+      const clamped = Math.max(1, Math.min(98, Number(val) || 88));
+      appState.graph.inInf = clamped;
+      appState.graph.preset = 'custom';
+      const slEl = document.getElementById('in-inf-slider');
+      if (slEl) slEl.value = clamped;
+      clearPresetActive();
+      updateGraphReadouts();
+      drawGraphCanvas();
+      schedulePersist();
+    }
+
+    function syncDurFromSlider(val) {
+      const clamped = Math.max(6, Math.min(60, Number(val) || 24));
+      appState.graph.durFrames = clamped;
+      const numEl = document.getElementById('dur-frames-num');
+      if (numEl) numEl.value = clamped;
+      updateGraphReadouts();
+      drawGraphCanvas();
+      schedulePersist();
+    }
+
+    function syncDurFromNumber(val) {
+      const clamped = Math.max(6, Math.min(60, Number(val) || 24));
+      appState.graph.durFrames = clamped;
+      const slEl = document.getElementById('dur-frames-slider');
+      if (slEl) slEl.value = clamped;
+      updateGraphReadouts();
+      drawGraphCanvas();
+      schedulePersist();
+    }
+
+    function clearPresetActive() {
+      ['whip', 'snap', 'twin', 'ease', 'linear'].forEach(function (key) {
+        const btn = document.getElementById(`preset-${key}`);
+        if (btn) btn.classList.remove('is-active');
+      });
+    }
+
+    function toggleValueCurve() {
+      appState.graph.showValueOverlay = !appState.graph.showValueOverlay;
+      const btn = document.getElementById('toggle-value-overlay');
+      if (btn) btn.textContent = `Show Value Curve: ${appState.graph.showValueOverlay ? 'ON' : 'OFF'}`;
+      drawGraphCanvas();
+      schedulePersist();
+    }
+
+    function toggleMotionBlur() {
+      appState.graph.motionBlur = !appState.graph.motionBlur;
+      const btn = document.getElementById('btn-motion-blur');
+      if (btn) {
+        btn.classList.toggle('is-active', appState.graph.motionBlur);
+        btn.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="8" cy="14" r="4" opacity="0.45"/>
+            <circle cx="12" cy="11" r="4" opacity="0.72"/>
+            <circle cx="16" cy="8" r="4"/>
+          </svg>
+          Motion Blur: ${appState.graph.motionBlur ? 'ON' : 'OFF'}
+        `;
+      }
+      updateGraphReadouts();
+      drawPreviewCanvas();
+      schedulePersist();
+    }
+
+    function setShutterAngle(val) {
+      appState.graph.shutterAngle = Number(val) || 180;
+      updateGraphReadouts();
+      drawPreviewCanvas();
+      schedulePersist();
+    }
+
+    function setPreviewProperty(val) {
+      appState.graph.previewProp = val || 'slide';
+      drawPreviewCanvas();
+      schedulePersist();
+    }
+
+    function toggleGraphPlay() {
+      appState.graph.playing = !appState.graph.playing;
+      const btn = document.getElementById('btn-graph-play');
+      if (btn) {
+        btn.innerHTML = appState.graph.playing
+          ? `<i data-lucide="pause" width="15" height="15" aria-hidden="true"></i> Pause Loop`
+          : `<i data-lucide="play" width="15" height="15" aria-hidden="true"></i> Play Loop`;
+        refreshIcons();
+      }
+    }
+
+    function stepGraphFrame(delta) {
+      appState.graph.playing = false;
+      const btn = document.getElementById('btn-graph-play');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" width="15" height="15" aria-hidden="true"></i> Play Loop`;
+        refreshIcons();
+      }
+      const step = delta / Math.max(1, appState.graph.durFrames);
+      appState.graph.progress = (appState.graph.progress + step + 1) % 1;
+      syncScrubberUI();
+      drawGraphCanvas();
+      drawPreviewCanvas();
+    }
+
+    function scrubGraphTimeline(val) {
+      appState.graph.playing = false;
+      const btn = document.getElementById('btn-graph-play');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" width="15" height="15" aria-hidden="true"></i> Play Loop`;
+        refreshIcons();
+      }
+      appState.graph.progress = Math.max(0, Math.min(1, Number(val) / 100));
+      syncScrubberUI();
+      drawGraphCanvas();
+      drawPreviewCanvas();
+    }
+
+    function syncScrubberUI() {
+      const sl = document.getElementById('scrubber-slider');
+      if (sl) sl.value = Math.round(appState.graph.progress * 1000) / 10;
+      const frameNum = Math.round(appState.graph.progress * appState.graph.durFrames);
+      const timeSec = (frameNum / appState.compFps).toFixed(2);
+      const frameBadge = document.getElementById('viewport-frame-badge');
+      const timeLbl = document.getElementById('scrubber-time-label');
+      if (frameBadge) frameBadge.textContent = `Frame ${String(frameNum).padStart(2, '0')} / ${appState.graph.durFrames}`;
+      if (timeLbl) timeLbl.textContent = `${timeSec} s`;
+    }
+
+    function updateGraphReadouts() {
+      const data = sampleCurveData();
+      const outBadge = document.getElementById('out-inf-badge');
+      const inBadge = document.getElementById('in-inf-badge');
+      const durBadge = document.getElementById('dur-frames-badge');
+      const readoutOut = document.getElementById('readout-out');
+      const readoutIn = document.getElementById('readout-in');
+      const shapeTag = document.getElementById('curve-shape-tag');
+      const kpiPeak = document.getElementById('kpi-peak-speed');
+      const kpiShutter = document.getElementById('kpi-shutter-status');
+
+      if (outBadge) outBadge.textContent = `${appState.graph.outInf}%`;
+      if (inBadge) inBadge.textContent = `${appState.graph.inInf}%`;
+      if (durBadge) durBadge.textContent = `${appState.graph.durFrames} f`;
+      if (readoutOut) readoutOut.textContent = `Speed: 0 px/s · Inf: ${appState.graph.outInf}%`;
+      if (readoutIn) readoutIn.textContent = `Speed: 0 px/s · Inf: ${appState.graph.inInf}%`;
+
+      if (shapeTag) {
+        if (appState.graph.outInf <= 10 && appState.graph.inInf <= 10) shapeTag.textContent = `Linear / Mechanical`;
+        else if (appState.graph.inInf > appState.graph.outInf + 25) shapeTag.textContent = `Whip-In (Fast Entry, Long Ease)`;
+        else if (appState.graph.outInf > appState.graph.inInf + 25) shapeTag.textContent = `Snap-Out (Slow Launch, Hard Exit)`;
+        else if (appState.graph.outInf >= 65 && appState.graph.inInf >= 65) shapeTag.textContent = `Twin-Peak Impact Spike`;
+        else shapeTag.textContent = `Balanced Smooth Ease`;
+      }
+
+      const peakRounded = Math.round(data.peakSpeed).toLocaleString('en-US');
+      if (kpiPeak) kpiPeak.textContent = `${peakRounded} px/s`;
+      if (kpiShutter) {
+        kpiShutter.textContent = `Motion Blur: ${appState.graph.motionBlur ? 'ON' : 'OFF'} · ${appState.graph.shutterAngle}°`;
+      }
+    }
+
+    function getGraphGeometry(canvas) {
+      const pad = { left: 54, right: 24, top: 24, bottom: 34 };
+      const w = canvas.width - pad.left - pad.right;
+      const h = canvas.height - pad.top - pad.bottom;
+      return { pad: pad, w: w, h: h };
+    }
+
+    function drawGraphCanvas() {
+      const canvas = document.getElementById('graph-canvas');
+      if (!canvas) return;
+      if (canvas.width !== canvas.offsetWidth || canvas.height !== canvas.offsetHeight) {
+        canvas.width = Math.max(300, canvas.offsetWidth);
+        canvas.height = Math.max(260, canvas.offsetHeight);
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const cBg = getToken('--surface-container-low');
+      const cGrid = getToken('--outline-variant');
+      const cAxis = getToken('--outline');
+      const cMuted = getToken('--on-surface-variant');
+      const cPrimary = getToken('--primary');
+      const cSecondary = getToken('--secondary');
+      const cYellow = getToken('--tertiary');
+      const cText = getToken('--on-surface');
+
+      const geo = getGraphGeometry(canvas);
+      const data = sampleCurveData();
+      const maxSpeedScale = Math.max(3200, Math.ceil(data.peakSpeed / 500) * 500);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // HUD Gridlines
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx <= 4; gx++) {
+        const x = geo.pad.left + (geo.w * gx) / 4;
+        ctx.beginPath();
+        ctx.moveTo(x, geo.pad.top);
+        ctx.lineTo(x, geo.pad.top + geo.h);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy <= 4; gy++) {
+        const y = geo.pad.top + (geo.h * gy) / 4;
+        ctx.beginPath();
+        ctx.moveTo(geo.pad.left, y);
+        ctx.lineTo(geo.pad.left + geo.w, y);
+        ctx.stroke();
+      }
+
+      // Axes & Labels
+      ctx.strokeStyle = cAxis;
+      ctx.beginPath();
+      ctx.moveTo(geo.pad.left, geo.pad.top);
+      ctx.lineTo(geo.pad.left, geo.pad.top + geo.h);
+      ctx.lineTo(geo.pad.left + geo.w, geo.pad.top + geo.h);
+      ctx.stroke();
+
+      ctx.fillStyle = cMuted;
+      ctx.font = `11px "Space Mono", monospace`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`${maxSpeedScale}`, geo.pad.left - 8, geo.pad.top + 8);
+      ctx.fillText(`${Math.round(maxSpeedScale / 2)}`, geo.pad.left - 8, geo.pad.top + geo.h / 2 + 4);
+      ctx.fillText(`0 px/s`, geo.pad.left - 8, geo.pad.top + geo.h);
+
+      ctx.textAlign = 'center';
+      ctx.fillText(`0f`, geo.pad.left, geo.pad.top + geo.h + 18);
+      ctx.fillText(`${Math.round(appState.graph.durFrames / 2)}f`, geo.pad.left + geo.w / 2, geo.pad.top + geo.h + 18);
+      ctx.fillText(`${appState.graph.durFrames}f`, geo.pad.left + geo.w, geo.pad.top + geo.h + 18);
+
+      // Value Overlay (Optional subtle dashed context curve)
+      if (appState.graph.showValueOverlay) {
+        ctx.save();
+        ctx.strokeStyle = cMuted;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        data.samples.forEach(function (pt, idx) {
+          const x = geo.pad.left + pt.t * geo.w;
+          const y = geo.pad.top + geo.h - pt.y * geo.h;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Speed Curve Area Fill & Glowing Neon Line
+      ctx.save();
+      ctx.beginPath();
+      data.samples.forEach(function (pt, idx) {
+        const x = geo.pad.left + pt.t * geo.w;
+        const y = geo.pad.top + geo.h - (pt.speed / maxSpeedScale) * geo.h;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.shadowColor = cPrimary;
+      ctx.shadowBlur = 12;
+      ctx.strokeStyle = cPrimary;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.restore();
+
+      // Speed Handle Stems & Draggable Influence Nodes on baseline
+      const baseY = geo.pad.top + geo.h;
+      const kf1X = geo.pad.left;
+      const kf2X = geo.pad.left + geo.w;
+      const h1X = geo.pad.left + (appState.graph.outInf / 100) * geo.w;
+      const h2X = geo.pad.left + (1 - appState.graph.inInf / 100) * geo.w;
+
+      // Out Handle (Purple)
+      ctx.strokeStyle = cPrimary;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(kf1X, baseY);
+      ctx.lineTo(h1X, baseY);
+      ctx.stroke();
+
+      ctx.fillStyle = cPrimary;
+      ctx.beginPath();
+      ctx.arc(h1X, baseY, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = cText;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // In Handle (Cyan)
+      ctx.strokeStyle = cSecondary;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(kf2X, baseY);
+      ctx.lineTo(h2X, baseY);
+      ctx.stroke();
+
+      ctx.fillStyle = cSecondary;
+      ctx.beginPath();
+      ctx.arc(h2X, baseY, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = cText;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Keyframe Diamonds
+      [kf1X, kf2X].forEach(function (kx) {
+        ctx.fillStyle = cYellow;
+        ctx.beginPath();
+        ctx.moveTo(kx, baseY - 6);
+        ctx.lineTo(kx + 6, baseY);
+        ctx.lineTo(kx, baseY + 6);
+        ctx.lineTo(kx - 6, baseY);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // Playhead vertical line
+      const phX = geo.pad.left + appState.graph.progress * geo.w;
+      ctx.strokeStyle = cSecondary;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(phX, geo.pad.top);
+      ctx.lineTo(phX, baseY);
+      ctx.stroke();
+
+      // Direct peak speed annotation on curve
+      let maxIdx = 0;
+      for (let i = 1; i < data.samples.length; i++) {
+        if (data.samples[i].speed > data.samples[maxIdx].speed) maxIdx = i;
+      }
+      const pk = data.samples[maxIdx];
+      const pkX = geo.pad.left + pk.t * geo.w;
+      const pkY = geo.pad.top + geo.h - (pk.speed / maxSpeedScale) * geo.h;
+      ctx.fillStyle = cText;
+      ctx.font = `700 11px "Space Mono", monospace`;
+      ctx.textAlign = pk.t > 0.72 ? 'right' : (pk.t < 0.28 ? 'left' : 'center');
+      ctx.fillText(`PEAK ${Math.round(pk.speed)} px/s`, pkX, Math.max(geo.pad.top + 14, pkY - 10));
+    }
+
+    // Graph Handle Pointer Interaction
+    let activeGraphDrag = null;
+    function setupGraphCanvasPointer() {
+      const canvas = document.getElementById('graph-canvas');
+      if (!canvas) return;
+
+      function getCanvasCoords(ev) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (ev.clientX - rect.left) * (canvas.width / rect.width),
+          y: (ev.clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      canvas.addEventListener('pointerdown', function (ev) {
+        const pt = getCanvasCoords(ev);
+        const geo = getGraphGeometry(canvas);
+        const baseY = geo.pad.top + geo.h;
+        const h1X = geo.pad.left + (appState.graph.outInf / 100) * geo.w;
+        const h2X = geo.pad.left + (1 - appState.graph.inInf / 100) * geo.w;
+
+        const d1 = Math.hypot(pt.x - h1X, pt.y - baseY);
+        const d2 = Math.hypot(pt.x - h2X, pt.y - baseY);
+        if (d1 < 28 && d1 <= d2) activeGraphDrag = 'out';
+        else if (d2 < 28) activeGraphDrag = 'in';
+        else activeGraphDrag = null;
+
+        if (activeGraphDrag) {
+          canvas.setPointerCapture(ev.pointerId);
+        }
+      });
+
+      canvas.addEventListener('pointermove', function (ev) {
+        if (!activeGraphDrag) return;
+        const pt = getCanvasCoords(ev);
+        const geo = getGraphGeometry(canvas);
+        const ratio = Math.max(0.01, Math.min(0.98, (pt.x - geo.pad.left) / geo.w));
+        if (activeGraphDrag === 'out') {
+          appState.graph.outInf = Math.round(ratio * 100);
+          syncOutInfFromSlider(appState.graph.outInf);
+        } else {
+          appState.graph.inInf = Math.round((1 - ratio) * 100);
+          syncInInfFromSlider(appState.graph.inInf);
+        }
+      });
+
+      canvas.addEventListener('pointerup', function () {
+        activeGraphDrag = null;
+      });
+      canvas.addEventListener('pointercancel', function () {
+        activeGraphDrag = null;
+      });
+    }
+
+    function drawPreviewCanvas() {
+      const canvas = document.getElementById('preview-canvas');
+      if (!canvas) return;
+      if (canvas.width !== canvas.offsetWidth || canvas.height !== canvas.offsetHeight) {
+        canvas.width = Math.max(260, canvas.offsetWidth);
+        canvas.height = Math.max(220, canvas.offsetHeight);
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const cBg = getToken('--background');
+      const cGrid = getToken('--outline-variant');
+      const cPrimary = getToken('--primary');
+      const cSecondary = getToken('--secondary');
+      const cText = getToken('--on-surface');
+      const cMuted = getToken('--on-surface-variant');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Title-safe / Action-safe guides
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2 - 8, canvas.height / 2);
+      ctx.lineTo(canvas.width / 2 + 8, canvas.height / 2);
+      ctx.moveTo(canvas.width / 2, canvas.height / 2 - 8);
+      ctx.lineTo(canvas.width / 2, canvas.height / 2 + 8);
+      ctx.stroke();
+
+      const p1x = appState.graph.outInf / 100;
+      const p2x = 1 - appState.graph.inInf / 100;
+      const shutterFrac = appState.graph.motionBlur ? (appState.graph.shutterAngle / 360) * (1 / appState.compFps) * (appState.compFps / appState.graph.durFrames) * 1.35 : 0;
+      const sampleCount = appState.graph.motionBlur ? 12 : 1;
+
+      function drawShapeAt(tNorm, alpha) {
+        const eased = cubicBezierY(Math.max(0, Math.min(1, tNorm)), p1x, 0, p2x, 1);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        if (appState.graph.previewProp === 'slide') {
+          const startX = 68;
+          const endX = canvas.width - 68;
+          const x = startX + eased * (endX - startX);
+          const y = canvas.height / 2;
+          ctx.translate(x, y);
+          ctx.fillStyle = cPrimary;
+          ctx.strokeStyle = cSecondary;
+          ctx.lineWidth = 2;
+          ctx.fillRect(-26, -26, 52, 52);
+          ctx.strokeRect(-26, -26, 52, 52);
+        } else if (appState.graph.previewProp === 'scale') {
+          const s = 0.65 + eased * 0.95;
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.scale(s, s);
+          ctx.fillStyle = cPrimary;
+          ctx.strokeStyle = cSecondary;
+          ctx.lineWidth = 2;
+          ctx.fillRect(-30, -30, 60, 60);
+          ctx.strokeRect(-30, -30, 60, 60);
+        } else {
+          const ang = eased * Math.PI;
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(ang);
+          ctx.fillStyle = cPrimary;
+          ctx.strokeStyle = cSecondary;
+          ctx.lineWidth = 2;
+          ctx.fillRect(-34, -22, 68, 44);
+          ctx.strokeRect(-34, -22, 68, 44);
+        }
+        ctx.restore();
+      }
+
+      if (sampleCount > 1) {
+        for (let s = 0; s < sampleCount; s++) {
+          const offset = (s / (sampleCount - 1) - 0.5) * shutterFrac;
+          drawShapeAt(appState.graph.progress + offset, 1 / (sampleCount * 0.58));
+        }
+      }
+      drawShapeAt(appState.graph.progress, 0.95);
+
+      ctx.fillStyle = cMuted;
+      ctx.font = `11px "Space Mono", monospace`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`COMP: ${appState.compFps}fps · SHUTTER ${appState.graph.motionBlur ? appState.graph.shutterAngle + '°' : 'OFF'}`, 24, canvas.height - 24);
+      ctx.fillStyle = cText;
+      ctx.textAlign = 'right';
+      ctx.fillText(`${Math.round(cubicBezierY(appState.graph.progress, p1x, 0, p2x, 1) * 100)}%`, canvas.width - 24, canvas.height - 24);
+    }
+
+    /* =========================================================================
+       MODULE 2: EXPRESSION VAULT
+       ========================================================================= */
+    const EXPRESSIONS = {
+      bounce: {
+        category: `01 // Physics Overshoot`,
+        title: `Inertial Bounce (Velocity-Driven Overshoot)`,
+        targetProp: `Apply to: Scale, Position, or Rotation (requires ≥ 2 keyframes)`,
+        pitfall: `Inertial Bounce reads velocity at the moment a keyframe stops. If you apply it to a property with zero keyframes or Linear velocity = 0, nothing happens. Pair it with a Snappy Whip-In or Snap-Out curve for clean recoil.`,
+        getCode: function (p) {
+          return `// Made By Kaiven — Inertial Bounce
+amp = ${p.amp.toFixed(3)};
+freq = ${p.freq.toFixed(1)};
+decay = ${p.decay.toFixed(1)};
+
+n = 0;
+if (numKeys > 0) {
+  n = nearestKey(time).index;
+  if (key(n).time > time) { n--; }
+}
+if (n == 0) { t = 0; }
+else { t = time - key(n).time; }
+
+if (n > 0 && t < 1) {
+  v = velocityAtTime(key(n).time - thisComp.frameDuration / 10);
+  value + v * amp * Math.sin(freq * t * 2 * Math.PI) / Math.exp(decay * t);
+} else {
+  value;
+}`;
+        },
+        controls: [
+          { key: 'amp', label: 'Amplitude (Overshoot)', min: 0.01, max: 0.25, step: 0.01 },
+          { key: 'freq', label: 'Frequency (Oscillations/s)', min: 0.5, max: 6.0, step: 0.1 },
+          { key: 'decay', label: 'Decay (Damping)', min: 1.0, max: 8.0, step: 0.2 }
+        ]
+      },
+      loop: {
+        category: `02 // Infinite Repeater`,
+        title: `loopOut() Cycle / PingPong / Offset`,
+        targetProp: `Apply to: Position, Rotation, or Effect Evolution`,
+        pitfall: `loopOut("cycle") snaps back to Keyframe 1 unless your first and last keyframes share the exact same value. Use loopOut("pingpong") for back-and-forth swings, or loopOut("offset") for infinite scrolling tracks.`,
+        getCode: function (p) {
+          return `// Made By Kaiven — LoopOut Controller
+// Modes: "cycle" | "pingpong" | "offset" | "continue"
+loopOut("${p.mode}", ${p.numKf});`;
+        },
+        controls: [
+          { key: 'mode', label: 'Loop Mode', type: 'select', options: ['cycle', 'pingpong', 'offset', 'continue'] },
+          { key: 'numKf', label: 'Keyframes Included (0 = All)', min: 0, max: 4, step: 1 }
+        ]
+      },
+      wiggle1d: {
+        category: `03 // Controlled Handheld`,
+        title: `Single-Axis Wiggle (X or Y Separation)`,
+        targetProp: `Apply to: Position [X, Y]`,
+        pitfall: `Standard wiggle(f, a) shakes both X and Y simultaneously, often revealing black edges on tight 16:9 clips. Separating the array lets you bob vertically on Y while locking X dead center.`,
+        getCode: function (p) {
+          if (p.axis === 'x') {
+            return `// Made By Kaiven — X-Axis Only Wiggle
+freq = ${p.freq.toFixed(1)};
+amp = ${p.amp};
+w = wiggle(freq, amp);
+[w[0], value[1]];`;
+          }
+          return `// Made By Kaiven — Y-Axis Only Wiggle
+freq = ${p.freq.toFixed(1)};
+amp = ${p.amp};
+w = wiggle(freq, amp);
+[value[0], w[1]];`;
+        },
+        controls: [
+          { key: 'axis', label: 'Active Axis', type: 'select', options: ['y', 'x'] },
+          { key: 'freq', label: 'Frequency (Hz)', min: 0.5, max: 14, step: 0.5 },
+          { key: 'amp', label: 'Amplitude (px)', min: 4, max: 70, step: 2 }
+        ]
+      },
+      posterize: {
+        category: `04 // Stepped Texture`,
+        title: `Posterized Wiggle (Anime / Stop-Motion Hold)`,
+        targetProp: `Apply to: Position, Rotation, or Turbulent Displace`,
+        pitfall: `posterizeTime(fps) MUST sit above wiggle() in the expression. Putting it at the bottom does nothing because JavaScript evaluates top-to-bottom.`,
+        getCode: function (p) {
+          return `// Made By Kaiven — Stepped Stop-Motion Wiggle
+posterizeTime(${p.fps});
+wiggle(${p.freq}, ${p.amp});`;
+        },
+        controls: [
+          { key: 'fps', label: 'Stepped FPS', min: 2, max: 24, step: 1 },
+          { key: 'freq', label: 'Wiggle Freq (Hz)', min: 1, max: 16, step: 1 },
+          { key: 'amp', label: 'Wiggle Amp (px)', min: 4, max: 60, step: 2 }
+        ]
+      },
+      spin: {
+        category: `05 // Keyframeless Rotation`,
+        title: `Constant Spin (Time-Multiplied Rotation)`,
+        targetProp: `Apply to: Rotation`,
+        pitfall: `Writing just time * 180 ignores any starting angle you set manually. Adding value + (time * speed) preserves your initial Rotation angle as the offset.`,
+        getCode: function (p) {
+          return p.preserveValue
+            ? `// Made By Kaiven — Constant Spin (Preserves Manual Offset)\nspeed = ${p.speed}; // degrees per second\nvalue + (time * speed);`
+            : `// Made By Kaiven — Constant Spin (Zero-Based)\nspeed = ${p.speed}; // degrees per second\ntime * speed;`;
+        },
+        controls: [
+          { key: 'speed', label: 'Speed (deg / sec)', min: -360, max: 360, step: 15 },
+          { key: 'preserveValue', label: 'Preserve Initial Value Offset', type: 'checkbox' }
+        ]
+      }
+    };
+
+    let exprElapsed = 0;
+
+    function selectExpression(id) {
+      if (!EXPRESSIONS[id]) return;
+      appState.vault.activeId = id;
+      exprElapsed = 0;
+
+      Object.keys(EXPRESSIONS).forEach(function (k) {
+        const btn = document.getElementById(`vault-btn-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === id);
+      });
+
+      renderExpressionWorkbench();
+      schedulePersist();
+    }
+
+    function renderExpressionWorkbench() {
+      const id = appState.vault.activeId;
+      const spec = EXPRESSIONS[id];
+      const params = appState.vault.params[id];
+      if (!spec || !params) return;
+
+      const catEl = document.getElementById('expr-category-label');
+      const titleEl = document.getElementById('expr-title');
+      const propEl = document.getElementById('expr-target-prop');
+      const pitEl = document.getElementById('expr-pitfall');
+      const ctrlWrap = document.getElementById('expr-controls-container');
+
+      if (catEl) catEl.textContent = spec.category;
+      if (titleEl) titleEl.textContent = spec.title;
+      if (propEl) propEl.textContent = spec.targetProp;
+      if (pitEl) pitEl.textContent = spec.pitfall;
+
+      if (ctrlWrap) {
+        ctrlWrap.innerHTML = '';
+        spec.controls.forEach(function (ctrl) {
+          const val = params[ctrl.key];
+          const group = document.createElement('div');
+          group.className = 'field-group';
+
+          if (ctrl.type === 'select') {
+            const label = document.createElement('label');
+            label.className = 'field-label';
+            label.setAttribute('for', `expr-ctrl-${ctrl.key}`);
+            label.textContent = ctrl.label;
+
+            const sel = document.createElement('select');
+            sel.id = `expr-ctrl-${ctrl.key}`;
+            ctrl.options.forEach(function (opt) {
+              const o = document.createElement('option');
+              o.value = opt;
+              o.textContent = opt.toUpperCase();
+              if (opt === val) o.selected = true;
+              sel.appendChild(o);
+            });
+            sel.onchange = function () {
+              params[ctrl.key] = sel.value;
+              updateExpressionCodeDisplay();
+              schedulePersist();
+            };
+            group.appendChild(label);
+            group.appendChild(sel);
+          } else if (ctrl.type === 'checkbox') {
+            const lbl = document.createElement('label');
+            lbl.className = 'check-item';
+            if (val) lbl.classList.add('is-checked');
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = Boolean(val);
+            cb.onchange = function () {
+              params[ctrl.key] = cb.checked;
+              lbl.classList.toggle('is-checked', cb.checked);
+              updateExpressionCodeDisplay();
+              schedulePersist();
+            };
+            const sp = document.createElement('span');
+            sp.className = 'mono-label';
+            sp.textContent = ctrl.label;
+            lbl.appendChild(cb);
+            lbl.appendChild(sp);
+            group.appendChild(lbl);
+          } else {
+            const label = document.createElement('label');
+            label.className = 'field-label';
+            label.setAttribute('for', `expr-ctrl-${ctrl.key}`);
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = ctrl.label;
+            const valSpan = document.createElement('span');
+            valSpan.className = 'cyan-text';
+            valSpan.id = `expr-val-${ctrl.key}`;
+            valSpan.textContent = String(val);
+            label.appendChild(nameSpan);
+            label.appendChild(valSpan);
+
+            const range = document.createElement('input');
+            range.type = 'range';
+            range.id = `expr-ctrl-${ctrl.key}`;
+            range.min = String(ctrl.min);
+            range.max = String(ctrl.max);
+            range.step = String(ctrl.step);
+            range.value = String(val);
+            range.oninput = function () {
+              params[ctrl.key] = Number(range.value);
+              valSpan.textContent = range.value;
+              updateExpressionCodeDisplay();
+              schedulePersist();
+            };
+            group.appendChild(label);
+            group.appendChild(range);
+          }
+          ctrlWrap.appendChild(group);
+        });
+      }
+
+      updateExpressionCodeDisplay();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightAeCode(code) {
+      return code.split('\n').map(function (line) {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('//')) {
+          return `<span class="code-cmt">${escapeHtml(line)}</span>`;
+        }
+        let html = escapeHtml(line);
+        html = html.replace(/\b(if|else|amp|freq|decay|speed|w|t|n|v)\b/g, '<span class="code-kw">$1</span>');
+        html = html.replace(/\b(nearestKey|velocityAtTime|loopOut|wiggle|posterizeTime|Math\.sin|Math\.exp)\b/g, '<span class="code-fn">$1</span>');
+        return html;
+      }).join('\n');
+    }
+
+    function updateExpressionCodeDisplay() {
+      const id = appState.vault.activeId;
+      const spec = EXPRESSIONS[id];
+      const params = appState.vault.params[id];
+      const codeEl = document.getElementById('expr-code-display');
+      if (!spec || !params || !codeEl) return;
+      codeEl.innerHTML = highlightAeCode(spec.getCode(params));
+    }
+
+    function toggleExprPlay() {
+      appState.vault.playing = !appState.vault.playing;
+      const btn = document.getElementById('expr-play-btn');
+      if (btn) btn.textContent = appState.vault.playing ? 'Pause Preview' : 'Play Preview';
+    }
+
+    function restartExprPreview() {
+      exprElapsed = 0;
+      appState.vault.playing = true;
+      const btn = document.getElementById('expr-play-btn');
+      if (btn) btn.textContent = 'Pause Preview';
+      drawExpressionCanvas();
+    }
+
+    async function copyCurrentExpression() {
+      const id = appState.vault.activeId;
+      const spec = EXPRESSIONS[id];
+      const params = appState.vault.params[id];
+      const toast = document.getElementById('copy-toast');
+      if (!spec || !params) return;
+
+      const text = spec.getCode(params);
+      let copied = false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (e) {
+        copied = false;
+      }
+
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (toast) {
+        toast.textContent = copied ? 'Copied to clipboard!' : 'Select code block to copy';
+        setTimeout(function () {
+          toast.textContent = '';
+        }, 2200);
+      }
+    }
+
+    // Smooth deterministic pseudo-noise for wiggle previews
+    function pseudoWiggle(t, freq) {
+      const p = t * freq * 2.1;
+      return (
+        Math.sin(p * 1.0) * 0.55 +
+        Math.sin(p * 2.31 + 1.4) * 0.30 +
+        Math.sin(p * 4.17 + 2.9) * 0.15
+      );
+    }
+
+    function drawExpressionCanvas() {
+      const canvas = document.getElementById('expr-canvas');
+      if (!canvas) return;
+      if (canvas.width !== canvas.offsetWidth || canvas.height !== canvas.offsetHeight) {
+        canvas.width = Math.max(260, canvas.offsetWidth);
+        canvas.height = Math.max(200, canvas.offsetHeight);
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const cBg = getToken('--background');
+      const cGrid = getToken('--outline-variant');
+      const cPrimary = getToken('--primary');
+      const cSecondary = getToken('--secondary');
+      const cYellow = getToken('--tertiary');
+      const cText = getToken('--on-surface');
+      const cMuted = getToken('--on-surface-variant');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Center crosshair
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, canvas.height / 2);
+      ctx.lineTo(canvas.width, canvas.height / 2);
+      ctx.moveTo(canvas.width / 2, 0);
+      ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.stroke();
+
+      const id = appState.vault.activeId;
+      const p = appState.vault.params[id];
+      const telemetry = document.getElementById('expr-live-telemetry');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+
+      if (id === 'bounce') {
+        // 2.2s cycle: 0..0.35s scale slam 0.4 -> 1.0, then inertial bounce decay
+        const cycle = exprElapsed % 2.2;
+        const kfDur = 0.32;
+        let scale = 1.0;
+        if (cycle < kfDur) {
+          const u = cycle / kfDur;
+          scale = 0.35 + 0.65 * (u * u);
+        } else {
+          const t = cycle - kfDur;
+          const v = (0.65 * 2) / kfDur; // velocity at keyframe 2
+          scale = 1.0 + v * p.amp * Math.sin(p.freq * t * 2 * Math.PI) / Math.exp(p.decay * t);
+        }
+
+        // Draw waveform trace in bottom corner
+        ctx.strokeStyle = cMuted;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const tx = (i / 100) * 2.2;
+          let sv = 1.0;
+          if (tx < kfDur) sv = 0.35 + 0.65 * Math.pow(tx / kfDur, 2);
+          else {
+            const dt = tx - kfDur;
+            const v = (0.65 * 2) / kfDur;
+            sv = 1.0 + v * p.amp * Math.sin(p.freq * dt * 2 * Math.PI) / Math.exp(p.decay * dt);
+          }
+          const px = 14 + (i / 100) * (canvas.width - 28);
+          const py = canvas.height - 22 - (sv - 1.0) * 38;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy - 10);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = cPrimary;
+        ctx.strokeStyle = cSecondary;
+        ctx.lineWidth = 2;
+        ctx.fillRect(-34, -34, 68, 68);
+        ctx.strokeRect(-34, -34, 68, 68);
+        ctx.restore();
+
+        if (telemetry) telemetry.textContent = `scale: ${(scale * 100).toFixed(1)}%`;
+      } else if (id === 'loop') {
+        const dur = 0.8;
+        const t = exprElapsed;
+        const seg = Math.floor(t / dur);
+        const u = (t % dur) / dur;
+        let eased = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        let xPos = 0;
+
+        if (p.mode === 'cycle') {
+          xPos = -95 + eased * 190;
+        } else if (p.mode === 'pingpong') {
+          const dir = seg % 2 === 0 ? eased : (1 - eased);
+          xPos = -95 + dir * 190;
+        } else if (p.mode === 'offset') {
+          const span = 65;
+          xPos = ((-120 + (seg + eased) * span + 140) % 280) - 140;
+        } else {
+          // continue
+          if (t < dur) xPos = -95 + eased * 110;
+          else xPos = ((-95 + 110 + (t - dur) * 140 + 140) % 280) - 140;
+        }
+
+        // Draw keyframe track bar
+        ctx.strokeStyle = cMuted;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - 95, cy + 46);
+        ctx.lineTo(cx + 95, cy + 46);
+        ctx.stroke();
+
+        [cx - 95, cx + 95].forEach(function (kx) {
+          ctx.fillStyle = cYellow;
+          ctx.fillRect(kx - 4, cy + 42, 8, 8);
+        });
+
+        ctx.fillStyle = cSecondary;
+        ctx.fillRect(cx + xPos - 22, cy - 22, 44, 44);
+        ctx.strokeStyle = cText;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx + xPos - 22, cy - 22, 44, 44);
+
+        if (telemetry) telemetry.textContent = `mode: ${p.mode.toUpperCase()} · x: ${Math.round(xPos)}px`;
+      } else if (id === 'wiggle1d') {
+        const w = pseudoWiggle(exprElapsed, p.freq) * p.amp;
+        const dx = p.axis === 'x' ? w : 0;
+        const dy = p.axis === 'y' ? w : 0;
+
+        // Axis guide rails
+        ctx.strokeStyle = cSecondary;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        if (p.axis === 'y') {
+          ctx.moveTo(cx, cy - 75);
+          ctx.lineTo(cx, cy + 75);
+        } else {
+          ctx.moveTo(cx - 110, cy);
+          ctx.lineTo(cx + 110, cy);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = cPrimary;
+        ctx.strokeStyle = cSecondary;
+        ctx.lineWidth = 2;
+        ctx.fillRect(cx + dx - 28, cy + dy - 28, 56, 56);
+        ctx.strokeRect(cx + dx - 28, cy + dy - 28, 56, 56);
+
+        if (telemetry) telemetry.textContent = `${p.axis.toUpperCase()}-offset: ${w.toFixed(1)} px`;
+      } else if (id === 'posterize') {
+        const stepTime = Math.floor(exprElapsed * p.fps) / Math.max(1, p.fps);
+        const dx = pseudoWiggle(stepTime, p.freq) * p.amp;
+        const dy = pseudoWiggle(stepTime + 4.2, p.freq) * p.amp * 0.7;
+        const rot = pseudoWiggle(stepTime + 9.1, p.freq) * 0.25;
+
+        ctx.save();
+        ctx.translate(cx + dx, cy + dy);
+        ctx.rotate(rot);
+        ctx.fillStyle = cYellow;
+        ctx.strokeStyle = cPrimary;
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(-30, -30, 60, 60);
+        ctx.strokeRect(-30, -30, 60, 60);
+        ctx.restore();
+
+        if (telemetry) telemetry.textContent = `held @ ${p.fps}fps · t=${stepTime.toFixed(2)}s`;
+      } else if (id === 'spin') {
+        const baseOffset = p.preserveValue ? 35 : 0;
+        const deg = baseOffset + exprElapsed * p.speed;
+        const rad = (deg * Math.PI) / 180;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rad);
+        ctx.strokeStyle = cSecondary;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 44, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = cPrimary;
+        ctx.fillRect(-4, -48, 8, 22);
+        ctx.fillRect(-16, -16, 32, 32);
+        ctx.restore();
+
+        if (telemetry) telemetry.textContent = `rot: ${(deg % 360).toFixed(0)}° (${p.speed}°/s)`;
+      }
+    }
+
+    /* =========================================================================
+       MODULE 3: INTERACTIVE TIMELINE LAYER STACK EXPLORER
+       ========================================================================= */
+    const BASE_LAYERS = [
+      {
+        id: 'cam_null',
+        name: `M_Cam_Null`,
+        kind: `Null Object`,
+        barClass: `is-null`,
+        desc: `Non-rendering transform hub. Parent all foreground elements and camera shakes here so you never fight conflicting keyframe curves across 12 separate layers.`,
+        effectOrder: `Transform Only → Drives child Position / Scale / Rotation`,
+        pitfall: `Scale or Anchor Point changes on a Null affect children relative to the Null's anchor—always center the Null at [960, 540] before parenting.`
+      },
+      {
+        id: 'adj_top',
+        name: `ADJ_Glow_Grade`,
+        kind: `Adjustment Layer`,
+        barClass: `is-adj`,
+        movable: true,
+        desc: `Applies Deep Glow + Curves + Chromatic Aberration to EVERY visible layer sitting underneath it in the timeline.`,
+        effectOrder: `1. Curves (Contrast) → 2. Deep Glow → 3. Chromatic Aberration`,
+        pitfall: `Placing Glow above kinetic text makes typography bloom cleanly—unless it pushes white text above 100% luminance. Move it down to affect only footage.`
+      },
+      {
+        id: 'matte',
+        name: `MATTE_Shape_Sweep`,
+        kind: `Track Matte Driver`,
+        barClass: ``,
+        desc: `Hidden luminance/alpha mask shape driving the cutout layer directly below it. Eye icon stays OFF because Track Mattes only supply alpha geometry.`,
+        effectOrder: `Vector Path → Trim / Feather → Alpha Channel Output`,
+        pitfall: `If you turn the Matte's Eye icon ON, the solid white shape renders on top of your footage instead of cutting it out.`
+      },
+      {
+        id: 'subject',
+        name: `CHAR_Cutout_Comp`,
+        kind: `Matted Footage`,
+        barClass: ``,
+        desc: `Subject cutout referencing MATTE_Shape_Sweep as its Alpha Matte. Evaluated immediately after the matte geometry resolves.`,
+        effectOrder: `Source → Matte Cutout → Edge Feather / Rim Glow`,
+        pitfall: `Moving the subject without parenting the matte breaks alignment unless the matte is set to Follow or Parented.`
+      },
+      {
+        id: 'precomp',
+        name: `PRE_Text_Kinetic`,
+        kind: `Pre-Comp (Vector/3D)`,
+        barClass: ``,
+        hasCollapseSwitch: true,
+        desc: `Nested composition containing vector kinetic typography. Toggle Collapse Transformations (✳) to switch between rasterized pre-comp bounds vs infinite vector resolution.`,
+        effectOrder: `Collapsed OFF: Rasterize Pre-Comp → Main Scale | ON: Main Scale → Vector Rasterize`,
+        pitfall: `With Collapse Transformations ON, Adjustment Layers INSIDE the pre-comp bleed out into the main comp, and Blend Modes pass through.`
+      },
+      {
+        id: 'adj_local',
+        name: `ADJ_RSMB_Shakes`,
+        kind: `Localized Adj Layer`,
+        barClass: `is-adj`,
+        desc: `Placed intentionally BELOW the text and subject layers so camera shake and directional blur only hit the background clip.`,
+        effectOrder: `1. Transform Shake → 2. ReelSmart Motion Blur / Directional Blur`,
+        pitfall: `If you accidentally drag this above PRE_Text_Kinetic, your crisp typography gets smeared by background blur.`
+      },
+      {
+        id: 'base_vid',
+        name: `VID_Clip_04_60fps.mp4`,
+        kind: `Base Footage + Motion Tile`,
+        barClass: ``,
+        hasMirrorSwitch: true,
+        desc: `Bottom-most base clip evaluated first. Motion Tile expands canvas width/height to 200% with Mirror Edges ON so whip transitions never expose black voids.`,
+        effectOrder: `1. Motion Tile (200% Mirror) → 2. Transform Scale/Pos → 3. Color`,
+        pitfall: `Putting Motion Tile AFTER Transform in the Effects Panel mirrors the already-cropped black bars instead of mirroring the source frame.`
+      }
+    ];
+
+    function getOrderedLayers() {
+      const others = BASE_LAYERS.filter(function (l) { return l.id !== 'adj_top'; });
+      const adjTop = BASE_LAYERS.find(function (l) { return l.id === 'adj_top'; });
+      const idx = Math.max(0, Math.min(others.length, appState.stack.topAdjIndex));
+      others.splice(idx, 0, adjTop);
+      return others;
+    }
+
+    function moveTopAdjLayer(delta) {
+      const maxIdx = BASE_LAYERS.length - 1;
+      appState.stack.topAdjIndex = Math.max(0, Math.min(maxIdx, appState.stack.topAdjIndex + delta));
+      renderLayerStack();
+      drawStackCanvas();
+      schedulePersist();
+    }
+
+    function selectStackLayer(id) {
+      appState.stack.selectedId = id;
+      renderLayerStack();
+      schedulePersist();
+    }
+
+    function toggleLayerEye(id, ev) {
+      ev.stopPropagation();
+      appState.stack.visibility[id] = !appState.stack.visibility[id];
+      renderLayerStack();
+      drawStackCanvas();
+      schedulePersist();
+    }
+
+    function toggleCollapseTransform(ev) {
+      ev.stopPropagation();
+      appState.stack.collapseTransform = !appState.stack.collapseTransform;
+      renderLayerStack();
+      drawStackCanvas();
+      schedulePersist();
+    }
+
+    function toggleMotionTileMirror(ev) {
+      ev.stopPropagation();
+      appState.stack.motionTileMirror = !appState.stack.motionTileMirror;
+      renderLayerStack();
+      drawStackCanvas();
+      schedulePersist();
+    }
+
+    function renderLayerStack() {
+      const container = document.getElementById('ae-layer-rows');
+      if (!container) return;
+      const ordered = getOrderedLayers();
+      container.innerHTML = '';
+
+      ordered.forEach(function (layer, index) {
+        const isVis = layer.id === 'matte' ? appState.stack.visibility[layer.id] : appState.stack.visibility[layer.id] !== false;
+        const row = document.createElement('div');
+        row.className = 'ae-tl-row';
+        if (appState.stack.selectedId === layer.id) row.classList.add('is-selected');
+        row.setAttribute('role', 'row');
+        row.onclick = function () { selectStackLayer(layer.id); };
+
+        // Col 1: Eye
+        const eyeBtn = document.createElement('button');
+        eyeBtn.type = 'button';
+        eyeBtn.className = 'ae-switch-btn';
+        if (layer.id === 'matte') {
+          // Matte default eye is OFF; turning it ON is the common pitfall
+          eyeBtn.classList.toggle('is-sun-on', !isVis);
+          eyeBtn.title = 'Toggle Matte Visibility (Should stay OFF for Track Matte)';
+          eyeBtn.innerHTML = !isVis
+            ? `<i data-lucide="eye" width="14" height="14" aria-hidden="true"></i>`
+            : `<i data-lucide="eye-off" width="14" height="14" aria-hidden="true"></i>`;
+        } else {
+          eyeBtn.classList.toggle('is-on', isVis);
+          eyeBtn.title = `Toggle ${layer.name} visibility`;
+          eyeBtn.innerHTML = isVis
+            ? `<i data-lucide="eye" width="14" height="14" aria-hidden="true"></i>`
+            : `<i data-lucide="eye-off" width="14" height="14" aria-hidden="true"></i>`;
+        }
+        eyeBtn.onclick = function (ev) { toggleLayerEye(layer.id, ev); };
+
+        // Col 2: Layer #
+        const numSpan = document.createElement('span');
+        numSpan.className = 'mono-label';
+        numSpan.textContent = String(index + 1).padStart(2, '0');
+
+        // Col 3: Name & Kind
+        const nameCell = document.createElement('div');
+        nameCell.className = 'layer-name-cell';
+        const nameMain = document.createElement('div');
+        nameMain.className = 'layer-name-main';
+        nameMain.textContent = layer.name;
+        const kindSpan = document.createElement('span');
+        kindSpan.className = 'layer-meta-sub';
+        kindSpan.textContent = layer.kind;
+        nameCell.appendChild(nameMain);
+        nameCell.appendChild(kindSpan);
+
+        // Col 4: Switches
+        const swCell = document.createElement('div');
+        swCell.style.display = 'flex';
+        swCell.style.gap = '4px';
+        swCell.style.alignItems = 'center';
+
+        if (layer.hasCollapseSwitch) {
+          const sunBtn = document.createElement('button');
+          sunBtn.type = 'button';
+          sunBtn.className = 'ae-switch-btn';
+          if (appState.stack.collapseTransform) sunBtn.classList.add('is-sun-on');
+          sunBtn.title = 'Toggle Collapse Transformations (Continuous Rasterize)';
+          sunBtn.innerHTML = `<i data-lucide="sun" width="14" height="14" aria-hidden="true"></i>`;
+          sunBtn.onclick = toggleCollapseTransform;
+          swCell.appendChild(sunBtn);
+          const lbl = document.createElement('span');
+          lbl.className = 'mono-label';
+          lbl.textContent = appState.stack.collapseTransform ? 'COLLAPSE' : 'RASTER';
+          swCell.appendChild(lbl);
+        } else if (layer.hasMirrorSwitch) {
+          const mBtn = document.createElement('button');
+          mBtn.type = 'button';
+          mBtn.className = 'ae-switch-btn';
+          if (appState.stack.motionTileMirror) mBtn.classList.add('is-on');
+          mBtn.title = 'Toggle Motion Tile Mirror Edges';
+          mBtn.innerHTML = `<i data-lucide="flip-horizontal-2" width="14" height="14" aria-hidden="true"></i>`;
+          mBtn.onclick = toggleMotionTileMirror;
+          swCell.appendChild(mBtn);
+          const lbl = document.createElement('span');
+          lbl.className = 'mono-label';
+          lbl.textContent = appState.stack.motionTileMirror ? 'MIRROR' : 'NO TILE';
+          swCell.appendChild(lbl);
+        } else if (layer.barClass === 'is-adj') {
+          const badge = document.createElement('span');
+          badge.className = 'badge badge-cyan';
+          badge.textContent = 'ADJ';
+          swCell.appendChild(badge);
+        } else if (layer.barClass === 'is-null') {
+          const badge = document.createElement('span');
+          badge.className = 'badge badge-warn';
+          badge.textContent = 'NULL';
+          swCell.appendChild(badge);
+        } else {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = layer.id === 'subject' ? 'MATTE' : 'MASK';
+          swCell.appendChild(badge);
+        }
+
+        // Col 5: Bar
+        const bar = document.createElement('div');
+        bar.className = `layer-bar-viz ${layer.barClass}`;
+        if ((layer.id !== 'matte' && !isVis) || (layer.id === 'matte' && isVis)) {
+          bar.classList.add('is-muted');
+        }
+
+        row.appendChild(eyeBtn);
+        row.appendChild(numSpan);
+        row.appendChild(nameCell);
+        row.appendChild(swCell);
+        row.appendChild(bar);
+        container.appendChild(row);
+      });
+
+      // Update Inspector Card
+      const selIdx = ordered.findIndex(function (l) { return l.id === appState.stack.selectedId; });
+      const sel = ordered[selIdx >= 0 ? selIdx : 0];
+      const inspType = document.getElementById('insp-layer-type');
+      const inspStage = document.getElementById('insp-eval-stage');
+      const inspName = document.getElementById('insp-layer-name');
+      const inspDesc = document.getElementById('insp-layer-desc');
+      const inspOrder = document.getElementById('insp-effect-order');
+      const inspPit = document.getElementById('insp-pitfall');
+
+      if (inspType) inspType.textContent = sel.kind;
+      if (inspStage) inspStage.textContent = `Render Step ${ordered.length - selIdx} of ${ordered.length} (Bottom-Up)`;
+      if (inspName) inspName.textContent = sel.name;
+      if (inspDesc) inspDesc.textContent = sel.desc;
+      if (inspOrder) inspOrder.textContent = sel.effectOrder;
+      if (inspPit) inspPit.textContent = sel.pitfall;
+
+      // Update bottom-to-top flow pills
+      const flowEl = document.getElementById('stack-eval-flow');
+      if (flowEl) {
+        flowEl.innerHTML = '';
+        const bottomUp = ordered.slice().reverse();
+        bottomUp.forEach(function (l, idx) {
+          const pill = document.createElement('span');
+          pill.className = 'badge';
+          if (l.id === appState.stack.selectedId) pill.classList.add('badge-primary');
+          else if (l.barClass === 'is-adj') pill.classList.add('badge-cyan');
+          pill.textContent = `${idx + 1}. ${l.name.replace(/_/g, ' ')}`;
+          flowEl.appendChild(pill);
+        });
+      }
+
+      refreshIcons();
+    }
+
+    function drawStackCanvas() {
+      const canvas = document.getElementById('stack-canvas');
+      if (!canvas) return;
+      if (canvas.width !== canvas.offsetWidth || canvas.height !== canvas.offsetHeight) {
+        canvas.width = Math.max(260, canvas.offsetWidth);
+        canvas.height = Math.max(220, canvas.offsetHeight);
+      }
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const cBg = getToken('--background');
+      const cPrimary = getToken('--primary');
+      const cSecondary = getToken('--secondary');
+      const cYellow = getToken('--tertiary');
+      const cErr = getToken('--error');
+      const cText = getToken('--on-surface');
+      const cMuted = getToken('--on-surface-variant');
+      const cSurface = getToken('--surface-container-high');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const ordered = getOrderedLayers();
+      const adjTopIdx = ordered.findIndex(function (l) { return l.id === 'adj_top'; });
+      const preIdx = ordered.findIndex(function (l) { return l.id === 'precomp'; });
+      const glowHitsText = appState.stack.visibility.adj_top && adjTopIdx < preIdx;
+      const glowActive = appState.stack.visibility.adj_top;
+
+      // 1. Base Footage + Motion Tile Edge Check (shifted diagonally to demonstrate whip offset)
+      if (appState.stack.visibility.base_vid) {
+        const shiftX = 28;
+        const shiftY = 18;
+        if (appState.stack.motionTileMirror) {
+          // Mirrored extended frame fills edges cleanly
+          ctx.fillStyle = cSurface;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = cMuted;
+          ctx.setLineDash([4, 4]);
+          ctx.strokeRect(shiftX, shiftY, canvas.width - shiftX, canvas.height - shiftY);
+          ctx.setLineDash([]);
+        } else {
+          // Missing Motion Tile -> black void corners exposed!
+          ctx.fillStyle = cSurface;
+          ctx.fillRect(shiftX, shiftY, canvas.width - shiftX, canvas.height - shiftY);
+          ctx.fillStyle = cErr;
+          ctx.font = `700 11px "Space Mono", monospace`;
+          ctx.textAlign = 'left';
+          ctx.fillText(`BLACK EDGE VOID (MOTION TILE OFF)`, 10, 18);
+        }
+      }
+
+      // 2. Subject Cutout + Matte
+      if (appState.stack.visibility.subject) {
+        ctx.save();
+        ctx.translate(canvas.width * 0.28, canvas.height * 0.56);
+        if (glowActive) {
+          ctx.shadowColor = cPrimary;
+          ctx.shadowBlur = 18;
+        }
+        ctx.fillStyle = cPrimary;
+        ctx.beginPath();
+        ctx.arc(0, 0, 38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // If user accidentally turned Matte Eye ON, draw solid white overlay warning
+        if (!appState.stack.visibility.matte) {
+          ctx.fillStyle = cText;
+          ctx.fillRect(canvas.width * 0.28 - 44, canvas.height * 0.56 - 44, 88, 88);
+          ctx.fillStyle = cBg;
+          ctx.font = `700 10px "Space Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillText(`MATTE EYE ON!`, canvas.width * 0.28, canvas.height * 0.56 + 4);
+        }
+      }
+
+      // 3. Kinetic Text Pre-Comp (Crisp Collapse ON vs Pixelated/Clipped OFF)
+      if (appState.stack.visibility.precomp) {
+        ctx.save();
+        if (glowHitsText) {
+          ctx.shadowColor = cSecondary;
+          ctx.shadowBlur = 16;
+        }
+        ctx.fillStyle = cText;
+        ctx.textAlign = 'center';
+        if (appState.stack.collapseTransform) {
+          ctx.font = `800 28px "Sora", sans-serif`;
+          ctx.fillText(`KAIVEN // AE`, canvas.width * 0.64, canvas.height * 0.52);
+        } else {
+          // Simulate rasterized 200% soft upscale look + bounding box clip
+          ctx.globalAlpha = 0.72;
+          ctx.font = `800 28px "Sora", sans-serif`;
+          ctx.fillText(`KAIVEN // AE`, canvas.width * 0.64 + 1, canvas.height * 0.52 + 1);
+          ctx.strokeStyle = cYellow;
+          ctx.setLineDash([3, 3]);
+          ctx.strokeRect(canvas.width * 0.64 - 102, canvas.height * 0.52 - 30, 204, 42);
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      }
+
+      // Diagnostics message & badge
+      const msgEl = document.getElementById('stack-diagnostic-msg');
+      const badgeEl = document.getElementById('stack-status-badge');
+      const issues = [];
+      if (!appState.stack.motionTileMirror) issues.push(`Motion Tile Mirror is OFF: whip-pan shift exposes black border voids on Base Footage.`);
+      if (!appState.stack.collapseTransform) issues.push(`Collapse Transformations (✳) is OFF on PRE_Text_Kinetic: text rasterizes before scaling and loses vector sharpness.`);
+      if (!appState.stack.visibility.matte) issues.push(`MATTE_Shape_Sweep Eye is visible: matte layer covers the subject instead of silently driving alpha.`);
+
+      if (issues.length === 0) {
+        const glowNote = glowHitsText
+          ? `ADJ_Glow_Grade sits ABOVE PRE_Text_Kinetic, so both footage and kinetic text receive unified bloom.`
+          : `ADJ_Glow_Grade sits BELOW PRE_Text_Kinetic, isolating glow strictly to background footage while keeping text razor-clean.`;
+        if (msgEl) msgEl.textContent = `Clean evaluation order. ${glowNote}`;
+        if (badgeEl) {
+          badgeEl.textContent = `Pipeline Clean`;
+          badgeEl.className = `badge badge-cyan`;
+        }
+      } else {
+        if (msgEl) msgEl.textContent = issues.join(' ');
+        if (badgeEl) {
+          badgeEl.textContent = `${issues.length} Render Warning${issues.length > 1 ? 's' : ''}`;
+          badgeEl.className = `badge badge-warn`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       MODULE 4: SEARCHABLE KEYBOARD SHORTCUTS MATRIX
+       ========================================================================= */
+    const SHORTCUTS_DATA = [
+      { id: 'u', action: `Reveal All Animated Properties`, win: [`U`], mac: [`U`], cat: `timeline`, why: `Instantly declutters the timeline to show only keyframed channels.` },
+      { id: 'uu', action: `Reveal All Modified & Expressions`, win: [`U`, `U`], mac: [`U`, `U`], cat: `expressions`, why: `Shows every changed value, effect parameter, and expression.` },
+      { id: 'f9', action: `Easy Ease Selected Keyframes`, win: [`F9`], mac: [`F9`], cat: `keyframes`, why: `Converts linear keyframes into smooth 33.3% bezier curves.` },
+      { id: 'vel', action: `Open Keyframe Velocity Dialog`, win: [`Ctrl`, `Shift`, `K`], mac: [`Cmd`, `Shift`, `K`], cat: `keyframes`, why: `Type exact Out/In Influence % without eyeballing handles.` },
+      { id: 'graph', action: `Toggle Graph Editor`, win: [`Shift`, `F3`], mac: [`Shift`, `F3`], cat: `keyframes`, why: `Jump straight into Speed/Value curves for selected keys.` },
+      { id: 'lin', action: `Reset Keyframes to Linear`, win: [`Ctrl`, `Click KF`], mac: [`Cmd`, `Click KF`], cat: `keyframes`, why: `Removes ease handles immediately when a curve gets tangled.` },
+      { id: 'precomp', action: `Pre-Compose Selected Layers`, win: [`Ctrl`, `Shift`, `C`], mac: [`Cmd`, `Shift`, `C`], cat: `timeline`, why: `Encapsulate cuts, mattes, or FX chains into a nested comp.` },
+      { id: 'split', action: `Split Layer at Playhead`, win: [`Ctrl`, `Shift`, `D`], mac: [`Cmd`, `Shift`, `D`], cat: `timeline`, why: `Slices a layer cleanly into two independent layers at current frame.` },
+      { id: 'dup', action: `Duplicate Layer / Property`, win: [`Ctrl`, `D`], mac: [`Cmd`, `D`], cat: `timeline`, why: `Fastest way to stack glow passes or stagger copies.` },
+      { id: 'trimin', action: `Trim Layer In-Point to Playhead`, win: [`Alt`, `[`], mac: [`Opt`, `[`], cat: `timeline`, why: `Cuts layer start without shifting keyframes or audio sync.` },
+      { id: 'trimout', action: `Trim Layer Out-Point to Playhead`, win: [`Alt`, `]`], mac: [`Opt`, `]`], cat: `timeline`, why: `Ends layer cleanly on beat markers without dragging handles.` },
+      { id: 'adj', action: `New Adjustment Layer`, win: [`Ctrl`, `Alt`, `Y`], mac: [`Cmd`, `Opt`, `Y`], cat: `timeline`, why: `Creates comp-wide FX layer above selected stack.` },
+      { id: 'null', action: `New Null Object`, win: [`Ctrl`, `Alt`, `Shift`, `Y`], mac: [`Cmd`, `Opt`, `Shift`, `Y`], cat: `timeline`, why: `Spawns parent hub for camera rigs and coordinated scale.` },
+      { id: 'workb', action: `Set Work Area Start / End`, win: [`B`, `/`, `N`], mac: [`B`, `/`, `N`], cat: `preview`, why: `Bounds RAM preview and final export range precisely.` },
+      { id: 'step1', action: `Step Forward / Back 1 Frame`, win: [`Page Down`, `/`, `Page Up`], mac: [`Cmd`, `→`, `/`, `←`], cat: `preview`, why: `Frame-accurate beat sync and motion blur inspection.` },
+      { id: 'step10', action: `Step Forward / Back 10 Frames`, win: [`Shift`, `PgDn / PgUp`], mac: [`Cmd`, `Shift`, `→ / ←`], cat: `preview`, why: `Rapidly scrub across transitions and sections.` },
+      { id: 'compset', action: `Composition Settings`, win: [`Ctrl`, `K`], mac: [`Cmd`, `K`], cat: `preview`, why: `Change comp FPS, resolution, or duration anytime.` },
+      { id: 'marker', action: `Add Marker at Playhead`, win: [`* (Numpad)`], mac: [`Ctrl`, `8`], cat: `preview`, why: `Drop beat/impact markers directly onto selected clips.` },
+      { id: 'trans', action: `Anchor / Pos / Scale / Rot / Opacity`, win: [`A`, `P`, `S`, `R`, `T`], mac: [`A`, `P`, `S`, `R`, `T`], cat: `tools`, why: `Hold Shift to stack multiple transform properties open.` },
+      { id: 'mask', action: `Mask Path / Feather / All Mask Props`, win: [`M`, `F`, `MM`], mac: [`M`, `F`, `MM`], cat: `tools`, why: `Access rotoscope paths and edge feathering instantly.` },
+      { id: 'center', action: `Center Anchor Point in Layer`, win: [`Ctrl`, `Alt`, `Home`], mac: [`Cmd`, `Opt`, `Home`], cat: `tools`, why: `Fixes off-center scaling and spin pivots in one press.` },
+      { id: 'fit', action: `Fit Layer to Comp Width / Height`, win: [`Ctrl`, `Alt`, `Shift`, `G / H`], mac: [`Cmd`, `Opt`, `Shift`, `G / H`], cat: `tools`, why: `Snaps 4K footage cleanly into a 1080p comp.` },
+      { id: 'expadd', action: `Add / Edit Expression`, win: [`Alt`, `Click Stopwatch`], mac: [`Opt`, `Click Stopwatch`], cat: `expressions`, why: `Opens the JavaScript expression field on any property.` },
+      { id: 'expshow', action: `Reveal All Expressions`, win: [`E`, `E`], mac: [`E`, `E`], cat: `expressions`, why: `Debug broken expressions or copy snippets across layers.` }
+    ];
+
+    function setShortcutOS(os) {
+      appState.shortcuts.os = os === 'mac' ? 'mac' : 'win';
+      const wBtn = document.getElementById('os-btn-win');
+      const mBtn = document.getElementById('os-btn-mac');
+      if (wBtn) wBtn.classList.toggle('is-active', appState.shortcuts.os === 'win');
+      if (mBtn) mBtn.classList.toggle('is-active', appState.shortcuts.os === 'mac');
+      const badge = document.getElementById('kpi-os-badge');
+      if (badge) badge.textContent = `Keymap: ${appState.shortcuts.os === 'mac' ? 'macOS' : 'Windows'}`;
+      renderShortcutsTable();
+      schedulePersist();
+    }
+
+    function setShortcutCategory(cat) {
+      appState.shortcuts.category = cat || 'all';
+      const chips = document.querySelectorAll('#shortcut-cat-chips button');
+      chips.forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.dataset.cat === appState.shortcuts.category);
+      });
+      renderShortcutsTable();
+    }
+
+    function filterShortcuts() {
+      const inp = document.getElementById('shortcut-search');
+      appState.shortcuts.query = inp ? inp.value.trim().toLowerCase() : '';
+      renderShortcutsTable();
+    }
+
+    function clearShortcutSearch() {
+      const inp = document.getElementById('shortcut-search');
+      if (inp) inp.value = '';
+      appState.shortcuts.query = '';
+      setShortcutCategory('all');
+    }
+
+    function toggleMasteredShortcut(id) {
+      const idx = appState.shortcuts.mastered.indexOf(id);
+      if (idx >= 0) appState.shortcuts.mastered.splice(idx, 1);
+      else appState.shortcuts.mastered.push(id);
+      renderShortcutsTable();
+      schedulePersist();
+    }
+
+    function renderShortcutsTable() {
+      const tbody = document.getElementById('shortcuts-tbody');
+      const emptyBox = document.getElementById('shortcuts-empty');
+      const kpiEl = document.getElementById('kpi-shortcuts-count');
+      if (!tbody) return;
+
+      if (kpiEl) kpiEl.textContent = `${appState.shortcuts.mastered.length} / ${SHORTCUTS_DATA.length}`;
+
+      const filtered = SHORTCUTS_DATA.filter(function (row) {
+        const catOk = appState.shortcuts.category === 'all' || row.cat === appState.shortcuts.category;
+        if (!catOk) return false;
+        if (!appState.shortcuts.query) return true;
+        const keys = (appState.shortcuts.os === 'mac' ? row.mac : row.win).join(' ').toLowerCase();
+        return (
+          row.action.toLowerCase().includes(appState.shortcuts.query) ||
+          row.why.toLowerCase().includes(appState.shortcuts.query) ||
+          keys.includes(appState.shortcuts.query) ||
+          row.cat.toLowerCase().includes(appState.shortcuts.query)
+        );
+      });
+
+      tbody.innerHTML = '';
+      if (filtered.length === 0) {
+        if (emptyBox) emptyBox.style.display = 'block';
+        return;
+      }
+      if (emptyBox) emptyBox.style.display = 'none';
+
+      filtered.forEach(function (row) {
+        const isMastered = appState.shortcuts.mastered.includes(row.id);
+        const tr = document.createElement('tr');
+        if (isMastered) tr.classList.add('is-mastered');
+
+        const tdAction = document.createElement('td');
+        tdAction.style.fontWeight = '600';
+        tdAction.textContent = row.action;
+
+        const tdKeys = document.createElement('td');
+        const combo = document.createElement('span');
+        combo.className = 'kbd-combo';
+        const keyList = appState.shortcuts.os === 'mac' ? row.mac : row.win;
+        keyList.forEach(function (k, idx) {
+          if (k === '/') {
+            const sep = document.createElement('span');
+            sep.textContent = 'or';
+            sep.className = 'mono-label';
+            combo.appendChild(sep);
+          } else {
+            const kbd = document.createElement('kbd');
+            kbd.textContent = k;
+            combo.appendChild(kbd);
+            if (idx < keyList.length - 1 && keyList[idx + 1] !== '/') {
+              const plus = document.createElement('span');
+              plus.textContent = '+';
+              plus.className = 'mono-label';
+              combo.appendChild(plus);
+            }
+          }
+        });
+        tdKeys.appendChild(combo);
+
+        const tdCat = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-primary';
+        badge.textContent = row.cat;
+        tdCat.appendChild(badge);
+
+        const tdWhy = document.createElement('td');
+        tdWhy.style.color = 'var(--on-surface-variant)';
+        tdWhy.style.fontSize = '0.88rem';
+        tdWhy.textContent = row.why;
+
+        const tdBtn = document.createElement('td');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isMastered ? 'btn-cyan is-active' : 'btn-ghost';
+        btn.style.minHeight = '36px';
+        btn.style.padding = '4px 10px';
+        btn.textContent = isMastered ? 'Mastered' : 'Mark';
+        btn.onclick = function () { toggleMasteredShortcut(row.id); };
+        tdBtn.appendChild(btn);
+
+        tr.appendChild(tdAction);
+        tr.appendChild(tdKeys);
+        tr.appendChild(tdCat);
+        tr.appendChild(tdWhy);
+        tr.appendChild(tdBtn);
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* =========================================================================
+       MODULE 5: PRE-EXPORT RENDER HYGIENE CHECKLIST
+       ========================================================================= */
+    const HYGIENE_GROUPS = [
+      {
+        title: `1. Timeline & Comp Integrity`,
+        items: [
+          { id: 'h_workarea', label: `Work Area [B] & [N] spans exact final start/end frames.` },
+          { id: 'h_mblur', label: `Master Comp Motion Blur switch AND layer blur switches are enabled.` },
+          { id: 'h_tile', label: `Whip-pan / wiggle clips checked for black edge leaks (Motion Tile Mirror ON).` },
+          { id: 'h_guide', label: `Temporary Reference / Beat-Guide layers muted or set as Guide Layers.` }
+        ]
+      },
+      {
+        title: `2. Color, Depth & Expressions`,
+        items: [
+          { id: 'h_bpc', label: `Project Color Depth set to 16 bpc (prevents banding on Deep Glow & gradients).` },
+          { id: 'h_experr', label: `Zero yellow expression error triangles across all nested pre-comps.` },
+          { id: 'h_collapse', label: `Vector text & 3D pre-comps checked for Collapse Transformations (✳).` },
+          { id: 'h_audio', label: `Master audio peaks sit between -3 dB and -1 dB with zero red clipping.` }
+        ]
+      },
+      {
+        title: `3. Codec & Output Queue`,
+        items: [
+          { id: 'h_res', label: `Render Settings set to Best Quality & Full Resolution (not Half/Quarter).` },
+          { id: 'h_fps', label: `Output Module frame rate matches Comp FPS (no accidental 29.97 drop).` },
+          { id: 'h_master', label: `Master render queued as ProRes 422 HQ / Lossless before web H.264 pass.` },
+          { id: 'h_purged', label: `Disk Cache purged if stale frames or glitch artifacts appeared during scrub.` }
+        ]
+      }
+    ];
+
+    function toggleHygieneItem(id) {
+      const idx = appState.hygieneChecked.indexOf(id);
+      if (idx >= 0) appState.hygieneChecked.splice(idx, 1);
+      else appState.hygieneChecked.push(id);
+      renderHygieneChecklist();
+      schedulePersist();
+    }
+
+    function resetHygieneChecklist(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click Again to Clear';
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Checklist';
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Checklist';
+      }
+      appState.hygieneChecked = [];
+      const msg = document.getElementById('hygiene-status-msg');
+      if (msg) msg.textContent = 'Checklist cleared for next render pass.';
+      renderHygieneChecklist();
+      schedulePersist();
+    }
+
+    function exportHygieneReport() {
+      const lines = [
+        `AFTER EFFECTS PRE-EXPORT RENDER HYGIENE REPORT`,
+        `Field Guide: Made By Kaiven`,
+        `Comp Spec: 1920x1080 @ ${appState.compFps} FPS`,
+        `Verified: ${appState.hygieneChecked.length} / 12`,
+        `--------------------------------------------------`
+      ];
+      HYGIENE_GROUPS.forEach(function (grp) {
+        lines.push(``);
+        lines.push(grp.title.toUpperCase());
+        grp.items.forEach(function (it) {
+          const mark = appState.hygieneChecked.includes(it.id) ? `[X]` : `[ ]`;
+          lines.push(`${mark} ${it.label}`);
+        });
+      });
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'ae-render-hygiene-report.txt'
+        });
+        const msg = document.getElementById('hygiene-status-msg');
+        if (msg) msg.textContent = 'Report downloaded as ae-render-hygiene-report.txt.';
+      }
+    }
+
+    function renderHygieneChecklist() {
+      const container = document.getElementById('hygiene-groups-container');
+      const total = 12;
+      const done = appState.hygieneChecked.length;
+      const pct = Math.round((done / total) * 100);
+
+      const progLbl = document.getElementById('hygiene-progress-label');
+      const progBar = document.getElementById('hygiene-progressbar');
+      const progFill = document.getElementById('hygiene-progress-fill');
+      const kpiScore = document.getElementById('kpi-hygiene-score');
+      const kpiStatus = document.getElementById('kpi-hygiene-status');
+
+      if (progLbl) progLbl.textContent = `${pct}% — ${done} of ${total} checks verified`;
+      if (progBar) progBar.setAttribute('aria-valuenow', String(done));
+      if (progFill) progFill.style.width = `${pct}%`;
+      if (kpiScore) kpiScore.textContent = `${done} / ${total} READY`;
+      if (kpiStatus) kpiStatus.textContent = done === total ? `Cleared for Render Queue` : `Pre-Queue Incomplete`;
+
+      if (!container) return;
+      container.innerHTML = '';
+
+      HYGIENE_GROUPS.forEach(function (grp) {
+        const col = document.createElement('div');
+        col.style.display = 'grid';
+        col.style.gap = 'var(--space-sm)';
+        col.style.alignContent = 'start';
+
+        const h3 = document.createElement('h3');
+        h3.style.fontSize = '1rem';
+        h3.textContent = grp.title;
+        col.appendChild(h3);
+
+        const list = document.createElement('div');
+        list.className = 'check-list';
+
+        grp.items.forEach(function (item) {
+          const checked = appState.hygieneChecked.includes(item.id);
+          const lbl = document.createElement('label');
+          lbl.className = 'check-item';
+          if (checked) lbl.classList.add('is-checked');
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.onchange = function () { toggleHygieneItem(item.id); };
+
+          const txt = document.createElement('span');
+          txt.style.fontSize = '0.9rem';
+          txt.textContent = item.label;
+
+          lbl.appendChild(cb);
+          lbl.appendChild(txt);
+          list.appendChild(lbl);
+        });
+
+        col.appendChild(list);
+        container.appendChild(col);
+      });
+    }
+
+    /* =========================================================================
+       SINGLE UNIFIED ANIMATION LOOP (Respects prefers-reduced-motion)
+       ========================================================================= */
+    let mainAnimId = null;
+    let lastTimestamp = 0;
+
+    function tickWorkbench(ts) {
+      if (!lastTimestamp) lastTimestamp = ts;
+      const dt = Math.min(0.05, (ts - lastTimestamp) / 1000);
+      lastTimestamp = ts;
+
+      if (appState.graph.playing) {
+        const durSec = Math.max(0.25, appState.graph.durFrames / appState.compFps);
+        // Include brief 0.35s hold at end so human eye reads landing
+        const cycleSec = durSec + 0.45;
+        const step = dt / cycleSec;
+        const holdFrac = durSec / cycleSec;
+        if (!appState.graph._cyclePhase) appState.graph._cyclePhase = 0;
+        appState.graph._cyclePhase = (appState.graph._cyclePhase + step) % 1;
+        appState.graph.progress = Math.min(1, appState.graph._cyclePhase / holdFrac);
+        syncScrubberUI();
+        drawGraphCanvas();
+        drawPreviewCanvas();
+      }
+
+      if (appState.vault.playing) {
+        exprElapsed += dt;
+        drawExpressionCanvas();
+      }
+
+      mainAnimId = requestAnimationFrame(tickWorkbench);
+    }
+
+    /* =========================================================================
+       INITIALIZATION & STATE RESTORE
+       ========================================================================= */
+    async function initWorkbench() {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        appState.graph.playing = false;
+        appState.vault.playing = false;
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.compFps) appState.compFps = saved.compFps;
+            if (saved.graph) Object.assign(appState.graph, saved.graph);
+            if (saved.vault && saved.vault.activeId) {
+              appState.vault.activeId = saved.vault.activeId;
+              if (saved.vault.params) {
+                Object.keys(saved.vault.params).forEach(function (k) {
+                  if (appState.vault.params[k]) {
+                    Object.assign(appState.vault.params[k], saved.vault.params[k]);
+                  }
+                });
+              }
+            }
+            if (saved.stack) {
+              Object.assign(appState.stack, saved.stack);
+            }
+            if (saved.shortcuts) {
+              if (saved.shortcuts.os) appState.shortcuts.os = saved.shortcuts.os;
+              if (Array.isArray(saved.shortcuts.mastered)) appState.shortcuts.mastered = saved.shortcuts.mastered;
+            }
+            if (Array.isArray(saved.hygieneChecked)) {
+              appState.hygieneChecked = saved.hygieneChecked;
+            }
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      // Sync UI controls from restored state
+      const fpsSel = document.getElementById('global-fps');
+      if (fpsSel) fpsSel.value = String(appState.compFps);
+      setCompFps(appState.compFps);
+
+      const propSel = document.getElementById('preview-prop-select');
+      if (propSel) propSel.value = appState.graph.previewProp;
+      const shutSel = document.getElementById('shutter-angle-select');
+      if (shutSel) shutSel.value = String(appState.graph.shutterAngle);
+      const valBtn = document.getElementById('toggle-value-overlay');
+      if (valBtn) valBtn.textContent = `Show Value Curve: ${appState.graph.showValueOverlay ? 'ON' : 'OFF'}`;
+
+      const mbBtn = document.getElementById('btn-motion-blur');
+      if (mbBtn) {
+        mbBtn.classList.toggle('is-active', appState.graph.motionBlur);
+        mbBtn.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="8" cy="14" r="4" opacity="0.45"/>
+            <circle cx="12" cy="11" r="4" opacity="0.72"/>
+            <circle cx="16" cy="8" r="4"/>
+          </svg>
+          Motion Blur: ${appState.graph.motionBlur ? 'ON' : 'OFF'}
+        `;
+      }
+
+      ['whip', 'snap', 'twin', 'ease', 'linear'].forEach(function (key) {
+        const btn = document.getElementById(`preset-${key}`);
+        if (btn) btn.classList.toggle('is-active', key === appState.graph.preset);
+      });
+
+      syncAllGraphInputs();
+      updateGraphReadouts();
+      setupGraphCanvasPointer();
+      drawGraphCanvas();
+      drawPreviewCanvas();
+
+      selectExpression(appState.vault.activeId);
+      drawExpressionCanvas();
+
+      renderLayerStack();
+      drawStackCanvas();
+
+      setShortcutOS(appState.shortcuts.os);
+      renderHygieneChecklist();
+
+      refreshIcons();
+
+      if (mainAnimId) cancelAnimationFrame(mainAnimId);
+      mainAnimId = requestAnimationFrame(tickWorkbench);
+
+      window.addEventListener('resize', function () {
+        drawGraphCanvas();
+        drawPreviewCanvas();
+        drawExpressionCanvas();
+        drawStackCanvas();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initWorkbench();
+  </script>
+</body>
+</html>
